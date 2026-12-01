@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block title %}5-Day JLPT N3 Cram — 直前対策{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ base }}static/cram.css">
+{% endblock %}
+{% block content %}
+<section class="chapter-header cram-head">
+    <a class="back-link" href="{{ base }}{{ lang }}/">← {{ T.nav_home }}</a>
+    <h1>{{ cram.meta.title }} <span class="jp">直前対策</span></h1>
+    <p class="muted">{{ cram.meta.subtitle }}</p>
+    <p class="cram-crosslinks">
+        <a href="{{ base }}practice.html">Dec 2025 Vocab Practice →</a>
+        <a href="{{ base }}vocab-learn.html">Dec 2025 Learn Vocab →</a>
+    </p>
+</section>
+
+<nav class="cram-subnav" id="cram-subnav" aria-label="Cram sections">
+    <div class="cram-tabs" role="tablist">
+        <button type="button" class="cram-tab is-active" data-section="all" aria-pressed="true">All</button>
+        <button type="button" class="cram-tab" data-section="tactics" aria-pressed="false">1. Exam Tactics</button>
+        <button type="button" class="cram-tab" data-section="grammar" aria-pressed="false">2. Grammar ({{ cram_counts.grammar }})</button>
+        <button type="button" class="cram-tab" data-section="vocab" aria-pressed="false">3. Vocab ({{ cram_counts.vocab }})</button>
+        <button type="button" class="cram-tab" data-section="reading" aria-pressed="false">4. Reading ({{ cram_counts.passages }})</button>
+    </div>
+    <div class="cram-live-pill" id="cram-top-score">
+        Reading: <strong data-reading-correct>0</strong> / <span data-reading-total>{{ cram_counts.questions }}</span>
+    </div>
+</nav>
+
+<div id="cram-app" class="cram-app" data-total-questions="{{ cram_counts.questions }}" data-total-vocab="{{ cram_counts.vocab }}">
+
+    <!-- ==================== SECTION 1: EXAM TACTICS ==================== -->
+    <section class="cram-section" id="sec-tactics" data-section-panel="tactics">
+        <div class="cram-sec-head">
+            <span class="cram-sec-eyebrow">Section 1 · Pass Strategy (Exam Date: {{ cram.meta.exam_date }})</span>
+            <h2>Exam Tactics &amp; Time Budget</h2>
+            <p class="muted">Goal: pass only (≥ {{ cram.meta.pass_total }}/180 total AND ≥ {{ cram.meta.pass_section_min }}/60 in every section). Protect Reading first — 16 questions carry an entire 60-point section.</p>
+        </div>
+
+        <div class="tactics-rules-grid">
+            {% for rule in cram.tactics.pass_rules %}
+            <article class="tactics-rule-card">
+                <div class="tr-label">{{ rule.label }}</div>
+                <div class="tr-value">{{ rule.value }}</div>
+                <p class="tr-note">{{ rule.note }}</p>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="cram-block">
+            <h3>Three Test Periods &amp; Target Raw Hits</h3>
+            <div class="cram-table-wrap">
+                <table class="cram-table">
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Time &amp; Size</th>
+                            <th>Pacing &amp; Order</th>
+                            <th>Pass Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tb in cram.tactics.time_blocks %}
+                        <tr>
+                            <td><strong>{{ tb.period }}</strong></td>
+                            <td>{{ tb.minutes }}</td>
+                            <td>{{ tb.order }}</td>
+                            <td>{{ tb.target }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="cram-block">
+            <h3>Period 2 (70 min) — Exact Order of Attack</h3>
+            <p class="muted cram-block-lead">Hard stop on Grammar at minute 25. Attack Reading in <strong>m7 → m4 → m5 → m6</strong> order so the highest-certainty scanning points are locked in before fatigue hits.</p>
+            <ol class="attack-list">
+                {% for st in cram.tactics.attack_steps %}
+                <li class="attack-item">
+                    <span class="attack-window">{{ st.window }}</span>
+                    <div class="attack-body">
+                        <div class="attack-task">{{ st.task }}</div>
+                        <p class="attack-tip">{{ st.tip }}</p>
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+
+        <div class="cram-block">
+            <h3>High-ROI Guessing &amp; Trap Elimination Rules</h3>
+            <ul class="guess-list">
+                {% for g in cram.tactics.guessing_rules %}
+                <li>{{ g }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="cram-block">
+            <h3>5-Day Study Plan (Tue Dec 1 – Sat Dec 5)</h3>
+            <div class="day-plan-grid">
+                {% for d in cram.tactics.five_day_plan %}
+                <article class="day-plan-card">
+                    <div class="dp-day">{{ d.day }}</div>
+                    <div class="dp-focus">{{ d.focus }}</div>
+                    <p class="dp-tasks">{{ d.tasks }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: GRAMMAR CRAM ==================== -->
+    <section class="cram-section" id="sec-grammar" data-section-panel="grammar">
+        <div class="cram-sec-head">
+            <span class="cram-sec-eyebrow">Section 2 · 文法直前まとめ (Ranked Across 10 Sessions, 2021–2025)</span>
+            <h2>Top {{ cram_counts.grammar }} Recurring Grammar Patterns</h2>
+            <p class="muted">The kanji site teaches 0% grammar. Mastering these 50 patterns covers the core of the 22 Grammar questions and unlocks Reading comprehension.</p>
+        </div>
+
+        <div class="cram-toolbar" id="grammar-toolbar">
+            <div class="cram-pills" role="group" aria-label="Grammar families">
+                <button type="button" class="cram-pill is-active" data-gfamily="all" aria-pressed="true">All ({{ cram_counts.grammar }})</button>
+                <button type="button" class="cram-pill" data-gfamily="particles" aria-pressed="false">Particles &amp; Formal</button>
+                <button type="button" class="cram-pill" data-gfamily="time" aria-pressed="false">Time &amp; Change</button>
+                <button type="button" class="cram-pill" data-gfamily="voice" aria-pressed="false">Voice &amp; Favors</button>
+                <button type="button" class="cram-pill" data-gfamily="modality" aria-pressed="false">Modality &amp; Conjunctions</button>
+                <button type="button" class="cram-pill" data-gfamily="keigo" aria-pressed="false">Keigo &amp; Casual</button>
+            </div>
+            <div class="cram-toggles">
+                <button type="button" class="btn small ghost cram-toggle-btn" id="grammar-hide-toggle" aria-pressed="false">Hide meanings (self-check)</button>
+            </div>
+        </div>
+
+        <div class="grammar-grid" id="grammar-grid">
+            {% for g in cram.grammar %}
+            <article class="grammar-card" data-gfamily="{{ g.family }}" data-gid="{{ g.id }}" tabindex="0">
+                <div class="gc-top">
+                    <span class="gc-num">#{{ loop.index }}</span>
+                    <span class="gc-fam">{{ g.family_label }}</span>
+                    <span class="gc-freq">{{ g.frequency }}</span>
+                </div>
+                <h3 class="gc-pattern">{{ g.pattern }}</h3>
+                <div class="gc-form">{{ g.formation }}</div>
+                <div class="gc-reveal">
+                    <p class="gc-meaning">{{ g.meaning }}</p>
+                    <div class="gc-example">
+                        <p class="gc-ex-jp">{{ g.example_jp }}</p>
+                        <p class="gc-ex-en">{{ g.example_en }}</p>
+                    </div>
+                    {% if g.trap %}
+                    <p class="gc-trap"><strong>Exam cue:</strong> {{ g.trap }}</p>
+                    {% endif %}
+                </div>
+                <div class="gc-peek-hint" aria-hidden="true">Tap card to reveal</div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: VOCAB CRAM ==================== -->
+    <section class="cram-section" id="sec-vocab" data-section-panel="vocab">
+        <div class="cram-sec-head">
+            <span class="cram-sec-eyebrow">Section 3 · 未習得重要語彙 (0% Overlap With Taught 1,039-Word Pool)</span>
+            <h2>{{ cram_counts.vocab }} Highest-Value Untaught Words</h2>
+            <p class="muted">Prioritized from 8 past papers (279 tested targets) + 6 reading corpora: repeat targets first, then Reading/Notice operational words, then high-frequency N3 adverbs, compound verbs, and katakana.</p>
+        </div>
+
+        <div class="cram-toolbar" id="vocab-toolbar">
+            <div class="cram-pills" role="group" aria-label="Vocabulary tiers">
+                <button type="button" class="cram-pill is-active" data-vtier="all" aria-pressed="true">All ({{ cram_counts.vocab }})</button>
+                <button type="button" class="cram-pill" data-vtier="core" aria-pressed="false">Repeat &amp; Core (45)</button>
+                <button type="button" class="cram-pill" data-vtier="reading" aria-pressed="false">Reading &amp; Notice (40)</button>
+                <button type="button" class="cram-pill" data-vtier="expr" aria-pressed="false">Adverbs, Verbs &amp; Katakana (35)</button>
+            </div>
+            <div class="cram-toggles">
+                <button type="button" class="btn small ghost cram-toggle-btn" id="vocab-hide-reading" aria-pressed="false">Hide reading</button>
+                <button type="button" class="btn small ghost cram-toggle-btn" id="vocab-hide-meaning" aria-pressed="false">Hide meaning</button>
+                <button type="button" class="btn small ghost cram-toggle-btn" id="vocab-hide-known" aria-pressed="false">Hide mastered</button>
+                <span class="vocab-mastered-pill" id="vocab-mastered-pill"><strong data-vocab-known>0</strong> / {{ cram_counts.vocab }} mastered</span>
+            </div>
+        </div>
+
+        <div class="vocab-grid" id="vocab-grid">
+            {% for v in cram.vocab %}
+            <article class="vocab-card" data-vtier="{{ v.tier }}" data-vid="{{ v.id }}">
+                <div class="vc-top">
+                    <span class="vc-num">#{{ loop.index }}</span>
+                    <span class="vc-pos">{{ v.pos }}</span>
+                    <button type="button" class="vc-know-btn" data-know-vid="{{ v.id }}" aria-pressed="false" title="Mark as mastered">✓ Know</button>
+                </div>
+                <div class="vc-head" data-vc-toggle>
+                    <span class="vc-word">{{ v.word }}</span>
+                    <span class="vc-reading">{{ v.reading }}</span>
+                </div>
+                <p class="vc-meaning" data-vc-toggle>{{ v.meaning }}</p>
+                <p class="vc-cue">{{ v.cue }}</p>
+                <div class="vc-tag">{{ v.tag }}</div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: READING PRACTICE ==================== -->
+    <section class="cram-section" id="sec-reading" data-section-panel="reading">
+        <div class="cram-sec-head">
+            <span class="cram-sec-eyebrow">Section 4 · オリジナル読解練習 (Fresh N3-Format Passages · Instant Feedback)</span>
+            <h2>Reading Practice ({{ cram_counts.passages }} Passages · {{ cram_counts.questions }} Questions)</h2>
+            <p class="muted">Modelled on all 2021–2025 N3 passage formats (4 Short, 2 Medium, 1 Long, 2 Info-Search, 1 Essay Cloze). Tap any option for instant grading and an English explanation.</p>
+        </div>
+
+        <div class="cram-toolbar reading-toolbar" id="reading-toolbar">
+            <div class="cram-pills" role="group" aria-label="Reading passage types">
+                <button type="button" class="cram-pill is-active" data-rtype="all" aria-pressed="true">All ({{ cram_counts.passages }})</button>
+                <button type="button" class="cram-pill" data-rtype="short" aria-pressed="false">短文 Short (4)</button>
+                <button type="button" class="cram-pill" data-rtype="medium" aria-pressed="false">中文 Medium (2)</button>
+                <button type="button" class="cram-pill" data-rtype="long" aria-pressed="false">長文 Long (1)</button>
+                <button type="button" class="cram-pill" data-rtype="info" aria-pressed="false">情報検索 Info (2)</button>
+                <button type="button" class="cram-pill" data-rtype="cloze" aria-pressed="false">文章の文法 Cloze (1)</button>
+            </div>
+            <div class="cram-toggles">
+                <span class="reading-score-pill" id="reading-score-pill">
+                    Score: <strong data-reading-correct>0</strong> / <span data-reading-answered>0</span> answered (of {{ cram_counts.questions }})
+                </span>
+                <button type="button" class="btn small ghost" id="reading-reset-all">Reset all</button>
+            </div>
+        </div>
+
+        <div class="reading-list" id="reading-list">
+            {% for p in cram.reading %}
+            <article class="reading-card" data-rtype="{{ p.type }}" data-pid="{{ p.id }}">
+                <header class="rc-header">
+                    <div class="rc-meta">
+                        <span class="rc-badge rc-badge-{{ p.type }}">{{ p.type_jp }}</span>
+                        <span class="rc-subtype">{{ p.subtype }}</span>
+                    </div>
+                    <div class="rc-head-right">
+                        <span class="rc-score" data-pscore="{{ p.id }}">0 / {{ p.questions | length }}</span>
+                        <button type="button" class="btn small ghost rc-reset-btn" data-reset-pid="{{ p.id }}">Reset</button>
+                    </div>
+                </header>
+                <h3 class="rc-title">{{ p.title }}</h3>
+
+                <div class="cram-passage-box {% if p.type == 'info' %}is-notice{% endif %}">
+                    {% if p.intro %}
+                    <p class="cp-intro">{{ p.intro }}</p>
+                    {% endif %}
+                    <div class="cp-body">
+                        {% for para in p.paragraphs %}
+                        <p>{{ para | safe }}</p>
+                        {% endfor %}
+                    </div>
+                    {% if p.table %}
+                    <div class="cram-table-wrap cp-table-wrap">
+                        <table class="cram-notice-table">
+                            <thead>
+                                <tr>
+                                    {% for h in p.table.headers %}
+                                    <th>{{ h }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in p.table.rows %}
+                                <tr>
+                                    {% for cell in row %}
+                                    <td>{{ cell }}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% endif %}
+                    {% if p.footnotes %}
+                    <div class="cp-footnotes">
+                        {% for fn in p.footnotes %}
+                        <p>{{ fn }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="rc-questions">
+                    {% for q in p.questions %}
+                    <div class="cram-question" data-qid="{{ q.id }}" data-pid="{{ p.id }}" data-answer="{{ q.answer }}">
+                        <div class="cq-head">
+                            <span class="cq-num">Q{{ q.number }}</span>
+                            <span class="cq-type">{{ q.q_type }}</span>
+                        </div>
+                        <p class="cq-stem">{{ q.stem | safe }}</p>
+                        <div class="cram-opts" role="group" aria-label="Question {{ q.number }} options">
+                            {% for opt in q.options %}
+                            <button type="button" class="cram-opt" data-opt="{{ loop.index0 }}">
+                                <span class="opt-no">{{ loop.index }}</span>
+                                <span class="opt-text">{{ opt }}</span>
+                            </button>
+                            {% endfor %}
+                        </div>
+                        <div class="cram-explain" hidden>
+                            <div class="ce-verdict" data-verdict></div>
+                            <p class="ce-text">{{ q.explanation }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ base }}static/cram.js"></script>
+{% endblock %}

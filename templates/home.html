@@ -7,6 +7,20 @@
 </section>
 
 <section class="practice-entry">
+    <a href="{{ base }}cram.html" class="chapter-card practice-entry-card cram-entry-card">
+        <div class="chapter-number">{{ T.cram_eyebrow }}</div>
+        <div class="chapter-theme-jp">{{ T.cram_title }}</div>
+        <div class="chapter-theme-en">{{ T.cram_lead }}</div>
+        <div class="chapter-stats">
+            <span>⚡ {{ cram_counts.grammar }} {{ T.cram_stat_grammar }}</span>
+            <span>🗂 {{ cram_counts.vocab }} {{ T.cram_stat_vocab }}</span>
+            <span>📖 {{ cram_counts.passages }} {{ T.cram_stat_reading }}</span>
+        </div>
+        <div class="practice-entry-cta">{{ T.cram_cta }}</div>
+    </a>
+</section>
+
+<section class="practice-entry">
     <a href="{{ base }}practice.html" class="chapter-card practice-entry-card">
         <div class="chapter-number">{{ T.practice_eyebrow }}</div>
         <div class="chapter-theme-jp">{{ T.practice_title }}</div>

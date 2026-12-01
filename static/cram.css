@@ -1,0 +1,698 @@
+/* N3 Kanji site — 5-Day JLPT N3 Cram page.
+   Loaded only by cram.html. Every colour comes from the CSS custom properties
+   in style.css, so light mode and dark mode both work cleanly automatically. */
+
+.cram-app {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.cram-head { margin-bottom: 14px; }
+.cram-head h1 { font-size: 1.7rem; }
+.cram-head .jp { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+.cram-crosslinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+.cram-crosslinks a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+.cram-crosslinks a:hover { text-decoration: underline; }
+
+/* ---------- sticky section switcher ---------- */
+
+.cram-subnav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.cram-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cram-tab {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.cram-tab:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.cram-tab.is-active {
+    background: var(--color-primary-filled, var(--color-primary));
+    border-color: var(--color-primary-filled, var(--color-primary));
+    color: #ffffff;
+}
+.cram-tab:focus-visible,
+.cram-pill:focus-visible,
+.vc-know-btn:focus-visible,
+.cram-opt:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.cram-live-pill {
+    font-size: 0.84rem;
+    color: var(--color-muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+}
+.cram-live-pill strong { color: var(--color-primary); }
+
+/* ---------- section headers & toolbars ---------- */
+
+.cram-section[hidden] { display: none; }
+
+.cram-sec-head {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-border);
+}
+.cram-sec-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+.cram-sec-head h2 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.cram-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.cram-pills,
+.cram-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.cram-pill {
+    padding: 5px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cram-pill:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.cram-pill.is-active {
+    background: var(--color-primary-filled, var(--color-primary));
+    border-color: var(--color-primary-filled, var(--color-primary));
+    color: #ffffff;
+}
+
+.btn.small { padding: 6px 11px; font-size: 0.82rem; }
+.btn.ghost {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+.btn.ghost:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.cram-toggle-btn.is-active {
+    background: var(--color-accent);
+    border-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+/* ---------- Section 1: Exam Tactics ---------- */
+
+.tactics-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.tactics-rule-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+}
+.tr-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.tr-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin: 4px 0 6px;
+}
+.tr-note { font-size: 0.86rem; color: var(--color-text); line-height: 1.45; }
+
+.cram-block {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+}
+.cram-block h3 { font-size: 1.08rem; margin-bottom: 10px; }
+.cram-block-lead { font-size: 0.9rem; margin-bottom: 12px; }
+
+.cram-table-wrap { overflow-x: auto; }
+.cram-table,
+.cram-notice-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+.cram-table th,
+.cram-table td,
+.cram-notice-table th,
+.cram-notice-table td {
+    padding: 9px 11px;
+    border: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+}
+.cram-table th,
+.cram-notice-table th {
+    background: var(--color-bg);
+    font-weight: 700;
+}
+
+.attack-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.attack-item {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    border-left: 4px solid var(--color-vocab);
+}
+.attack-window {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+}
+.attack-task { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
+.attack-tip { font-size: 0.86rem; color: var(--color-muted); line-height: 1.45; }
+
+.guess-list {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.day-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+.day-plan-card {
+    padding: 13px 14px;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-radical);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+}
+.dp-day { font-size: 0.8rem; font-weight: 800; color: var(--color-radical); }
+.dp-focus { font-weight: 700; font-size: 0.92rem; margin: 3px 0 5px; }
+.dp-tasks { font-size: 0.84rem; color: var(--color-muted); line-height: 1.45; }
+
+/* ---------- Section 2: Grammar Cram ---------- */
+
+.grammar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+}
+
+.grammar-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-kanji);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.grammar-card[hidden] { display: none; }
+
+.gc-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+}
+.gc-num { font-weight: 800; color: var(--color-muted); }
+.gc-fam {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-weight: 600;
+}
+.gc-freq {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-text);
+    font-weight: 700;
+}
+.gc-pattern {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+.gc-form {
+    font-size: 0.82rem;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+.gc-meaning { font-size: 0.94rem; font-weight: 700; margin-top: 2px; }
+.gc-example {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    background: var(--color-bg);
+}
+.gc-ex-jp { font-size: 0.92rem; line-height: 1.55; }
+.gc-ex-en { font-size: 0.82rem; color: var(--color-muted); margin-top: 2px; }
+.gc-trap {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    margin-top: 6px;
+    line-height: 1.45;
+}
+.gc-trap strong { color: var(--color-primary); }
+
+.gc-peek-hint {
+    display: none;
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.grammar-grid.is-hidden-answers .grammar-card { cursor: pointer; }
+.grammar-grid.is-hidden-answers .grammar-card:not(.is-revealed) .gc-reveal { display: none; }
+.grammar-grid.is-hidden-answers .grammar-card:not(.is-revealed) .gc-peek-hint { display: block; }
+
+/* ---------- Section 3: Vocab Cram ---------- */
+
+.vocab-mastered-pill,
+.reading-score-pill {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+}
+.vocab-mastered-pill strong,
+.reading-score-pill strong { color: var(--color-success); }
+
+.vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.vocab-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-vocab);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: opacity 0.15s, border-color 0.15s;
+}
+.vocab-card[hidden] { display: none; }
+.vocab-card.is-known {
+    border-left-color: var(--color-success);
+    opacity: 0.72;
+}
+
+.vc-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+}
+.vc-num { font-weight: 800; color: var(--color-muted); }
+.vc-pos {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+}
+.vc-know-btn {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.vc-know-btn:hover { border-color: var(--color-success); color: var(--color-success); }
+.vocab-card.is-known .vc-know-btn {
+    background: var(--color-success-bg);
+    border-color: var(--color-success);
+    color: var(--color-success);
+}
+
+.vc-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    cursor: pointer;
+}
+.vc-word {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+.vc-reading {
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+.vc-meaning {
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.vc-cue {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    line-height: 1.4;
+}
+.vc-tag {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 0.74rem;
+    color: var(--color-muted);
+}
+
+/* Vocab self-check hide modes */
+.vocab-grid.hide-reading .vocab-card:not(.is-peeked) .vc-reading,
+.vocab-grid.hide-meaning .vocab-card:not(.is-peeked) .vc-meaning,
+.vocab-grid.hide-meaning .vocab-card:not(.is-peeked) .vc-cue {
+    filter: blur(6px);
+    user-select: none;
+}
+
+/* ---------- Section 4: Reading Practice ---------- */
+
+.reading-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.reading-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-md);
+}
+.reading-card[hidden] { display: none; }
+
+.rc-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.rc-meta,
+.rc-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rc-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--color-primary-filled, var(--color-primary));
+}
+.rc-badge-short { background: var(--color-vocab); }
+.rc-badge-medium { background: var(--color-radical); }
+.rc-badge-long { background: var(--color-primary-filled, var(--color-primary)); }
+.rc-badge-info { background: #b45309; }
+.rc-badge-cloze { background: #334155; }
+
+.rc-subtype { font-size: 0.82rem; color: var(--color-muted); font-weight: 600; }
+.rc-score {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+}
+.rc-title { font-size: 1.15rem; margin-bottom: 12px; }
+
+.cram-passage-box {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+.cram-passage-box.is-notice {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+    line-height: 1.75;
+    border-width: 2px;
+}
+.cp-intro {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+    font-size: 0.88rem;
+    color: var(--color-muted);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--color-border);
+}
+.cp-body p { margin-bottom: 10px; }
+.cp-body p:last-child { margin-bottom: 0; }
+.cp-body u,
+.cq-stem u {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-primary);
+}
+.cp-table-wrap { margin-top: 12px; }
+.cp-footnotes {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.86rem;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+.cp-footnotes p { margin-bottom: 4px; }
+
+/* Questions inside reading card (styled like practice.css) */
+
+.rc-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cram-question {
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+}
+.cram-question:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.cq-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.cq-num {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+}
+.cq-type {
+    font-size: 0.76rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+}
+.cq-stem {
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.cram-opts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.cram-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 13px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s, opacity 0.15s;
+}
+.cram-opt:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-bg);
+}
+.cram-opt .opt-no {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+.cram-opt .opt-text { flex: 1; }
+.cram-opt.is-answer {
+    border-color: var(--color-success);
+    background: var(--color-success-bg);
+    color: var(--color-success);
+    font-weight: 700;
+}
+.cram-opt.is-wrong {
+    border-color: var(--color-error);
+    background: var(--color-error-bg);
+    color: var(--color-error);
+    font-weight: 700;
+}
+.cram-opt:disabled { cursor: default; }
+.cram-opt:disabled:not(.is-answer):not(.is-wrong) { opacity: 0.55; }
+.cram-opt.is-answer .opt-no,
+.cram-opt.is-wrong .opt-no {
+    border-color: currentColor;
+    background: transparent;
+}
+
+.cram-explain {
+    margin-top: 10px;
+    padding: 11px 14px;
+    border-left: 4px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+}
+.cram-explain.is-ok { border-left-color: var(--color-success); }
+.cram-explain.is-bad { border-left-color: var(--color-error); background: var(--color-error-bg); }
+.ce-verdict { font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; }
+.cram-explain.is-ok .ce-verdict { color: var(--color-success); }
+.cram-explain.is-bad .ce-verdict { color: var(--color-error); }
+.ce-text { font-size: 0.88rem; line-height: 1.55; color: var(--color-text); }
+
+@media (max-width: 620px) {
+    .cram-head h1 { font-size: 1.4rem; }
+    .cram-subnav { position: static; padding: 10px; }
+    .grammar-grid { grid-template-columns: 1fr; }
+    .vocab-grid { grid-template-columns: 1fr; }
+    .attack-item { grid-template-columns: 1fr; gap: 4px; }
+    .reading-card { padding: 15px 14px; }
+    .cram-passage-box { padding: 13px 12px; font-size: 0.96rem; }
+}

@@ -8,6 +8,7 @@ TRANSLATIONS = {
     "en": {
         "brand": "N3 Kanji",
         "nav_home": "Home",
+        "nav_cram": "5-Day Cram",
         "nav_practice": "Vocab Practice",
         "nav_learn": "Learn Vocab",
         "nav_tests": "Tests",
@@ -27,6 +28,14 @@ TRANSLATIONS = {
         # home
         "home_title": "N3 Kanji Study",
         "home_lead": "Learn the radicals, then the kanji, then the vocabulary — and test yourself as many times as you like.",
+        # 5-Day N3 Cram (home card + /cram.html)
+        "cram_eyebrow": "5-Day Pass Sprint · 直前対策",
+        "cram_title": "N3 5-Day Cram — Tactics, Grammar, Vocab & Reading",
+        "cram_lead": "Built from 10 past papers (2021–2025): pass-mark tactics, top 50 recurring grammar patterns, 120 untaught high-ROI words, and 10 fresh N3-style reading passages with instant feedback.",
+        "cram_cta": "Open 5-Day Cram →",
+        "cram_stat_grammar": "grammar patterns",
+        "cram_stat_vocab": "untaught words",
+        "cram_stat_reading": "reading passages",
         # Dec 2025 vocab practice (home card + /practice.html)
         "practice_eyebrow": "December 2025 · 文字・語彙",
         "practice_title": "Vocab Practice — Dec 2025",
@@ -161,6 +170,7 @@ TRANSLATIONS = {
     "ja": {
         "brand": "N3 漢字",
         "nav_home": "ホーム",
+        "nav_cram": "直前対策",
         "nav_practice": "語彙練習",
         "nav_learn": "語彙学習",
         "nav_tests": "テスト",
@@ -179,6 +189,14 @@ TRANSLATIONS = {
 
         "home_title": "N3 漢字学習",
         "home_lead": "部首 → 漢字 → 単語の順に学び、何度でもテストできます。",
+        # 5-Day N3 Cram (home card + /cram.html)
+        "cram_eyebrow": "5日間 合格直前対策 · 2021–2025 過去問分析",
+        "cram_title": "N3 5日間 直前対策 — 戦略・文法・語彙・読解",
+        "cram_lead": "過去問10回分の出題傾向に基づく直前ページ。合格戦略・頻出文法50・未習得重要語彙120・オリジナル読解10題（即時採点・解説付き）。",
+        "cram_cta": "直前対策を開く →",
+        "cram_stat_grammar": "頻出文法",
+        "cram_stat_vocab": "未習得語彙",
+        "cram_stat_reading": "読解問題",
         # Dec 2025 vocab practice (home card + /practice.html)
         "practice_eyebrow": "2025年12月 · 文字・語彙",
         "practice_title": "語彙練習 — 2025年12月",

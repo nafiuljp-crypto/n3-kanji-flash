@@ -94,7 +94,35 @@ def set_lang(code):
 def home(lang=None):
     summaries = [week_summary(w) for w in WEEKS]
     totals = {t: sum(len(w[t]) for w in WEEKS) for t in TYPES}
-    return render_template("home.html", weeks=summaries, totals=totals)
+    cram_path = DATA_DIR / "cram_content.json"
+    cram_counts = {"grammar": 50, "vocab": 120, "passages": 10, "questions": 22}
+    if cram_path.exists():
+        cd = json.loads(cram_path.read_text(encoding="utf-8"))
+        cram_counts = {
+            "grammar": len(cd.get("grammar", [])),
+            "vocab": len(cd.get("vocab", [])),
+            "passages": len(cd.get("reading", [])),
+            "questions": sum(len(p.get("questions", [])) for p in cd.get("reading", [])),
+        }
+    practice_path = DATA_DIR / "vocab_practice_2025_12.json"
+    practice_count = len(json.loads(practice_path.read_text(encoding="utf-8"))) if practice_path.exists() else 243
+    return render_template("home.html", weeks=summaries, totals=totals,
+                           practice_count=practice_count, cram_counts=cram_counts)
+
+
+@app.route("/cram.html")
+def cram_page():
+    cram_path = DATA_DIR / "cram_content.json"
+    if not cram_path.exists():
+        abort(404)
+    cram_data = json.loads(cram_path.read_text(encoding="utf-8"))
+    cram_counts = {
+        "grammar": len(cram_data.get("grammar", [])),
+        "vocab": len(cram_data.get("vocab", [])),
+        "passages": len(cram_data.get("reading", [])),
+        "questions": sum(len(p.get("questions", [])) for p in cram_data.get("reading", [])),
+    }
+    return render_template("cram.html", cram=cram_data, cram_counts=cram_counts)
 
 
 @lang_route("/week/<int:week>/")

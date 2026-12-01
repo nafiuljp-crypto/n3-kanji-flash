@@ -41,6 +41,8 @@ PRACTICE_DATA_FILE = DATA_DIR / "vocab_practice_2025_12.json"
 LEARN_DATA_FILE = DATA_DIR / "vocab_learn_2025_12.json"
 # Per-kanji structural logic (components, sound/meaning roles, reading source).
 KANJI_LOGIC_FILE = DATA_DIR / "kanji_logic.json"
+# 5-day N3 cram content (tactics, top 50 grammar, 120 untaught vocab, 10 reading passages).
+CRAM_DATA_FILE = DATA_DIR / "cram_content.json"
 
 # GitHub Pages serves this project under /<repo>/. Absolute URLs keep nested
 # pages working, because GH Pages does not collapse "../" segments.
@@ -351,6 +353,19 @@ def main():
     if missing_logic:
         raise SystemExit(f"{KANJI_LOGIC_FILE} is missing: {''.join(missing_logic)}")
 
+    if not CRAM_DATA_FILE.exists():
+        raise SystemExit(f"{CRAM_DATA_FILE} missing — the 5-day cram page needs it.")
+    cram_data = json.loads(CRAM_DATA_FILE.read_text(encoding="utf-8"))
+    for key in ("meta", "tactics", "grammar", "vocab", "reading"):
+        if key not in cram_data or not cram_data[key]:
+            raise SystemExit(f"{CRAM_DATA_FILE} is missing required section: {key}")
+    cram_counts = {
+        "grammar": len(cram_data["grammar"]),
+        "vocab": len(cram_data["vocab"]),
+        "passages": len(cram_data["reading"]),
+        "questions": sum(len(p["questions"]) for p in cram_data["reading"]),
+    }
+
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
@@ -373,7 +388,8 @@ def main():
 
         # home
         write(DIST / lang / "index.html", env.get_template("home.html").render(
-            weeks=summaries, totals=totals, practice_count=practice_count))
+            weeks=summaries, totals=totals, practice_count=practice_count,
+            cram_counts=cram_counts))
 
         # test picker
         write(DIST / lang / "test" / "index.html",
@@ -463,10 +479,16 @@ def main():
     # same base template (navbar, theme toggle, password lock).
     write(DIST / "vocab-learn.html", practice_env.get_template("vocab_learn.html").render(
         word_count=practice_count))
+    # 5-Day Cram page: pre-rendered directly from data/cram_content.json so the
+    # built HTML contains all tactics, grammar, vocab, passages and questions,
+    # while sitting behind the same site-wide password lock and dark-mode toggle.
+    write(DIST / "cram.html", practice_env.get_template("cram.html").render(
+        cram=cram_data, cram_counts=cram_counts))
     (DIST / "data").mkdir(parents=True, exist_ok=True)
     shutil.copy2(PRACTICE_DATA_FILE, DIST / "data" / PRACTICE_DATA_FILE.name)
     shutil.copy2(LEARN_DATA_FILE, DIST / "data" / LEARN_DATA_FILE.name)
     shutil.copy2(KANJI_LOGIC_FILE, DIST / "data" / KANJI_LOGIC_FILE.name)
+    shutil.copy2(CRAM_DATA_FILE, DIST / "data" / CRAM_DATA_FILE.name)
 
     for f in STATIC_SRC.iterdir():
         if f.is_file():
