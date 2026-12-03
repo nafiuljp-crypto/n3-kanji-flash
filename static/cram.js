@@ -339,11 +339,11 @@
                     return;
                 }
                 if (e.target.closest('#reading-reset-all')) {
-                    state.answers = {};
-                    saveState(state);
                     rList.querySelectorAll('.cram-question').forEach(function (qEl) {
+                        delete state.answers[qEl.getAttribute('data-qid')];
                         renderQuestion(qEl, null);
                     });
+                    saveState(state);
                     updateReadingScores();
                 }
             });
@@ -372,6 +372,138 @@
                     });
                     saveState(state);
                     updateReadingScores();
+                }
+            });
+        }
+
+        /* ---------- 5. Practice drills (50 Grammar + 120 Vocab) ---------- */
+        var pToolbar = document.getElementById('practice-toolbar');
+        var pList = document.getElementById('practice-list');
+        var pFilter = 'all';
+        var hideAnswered = false;
+
+        function applyPracticeFilters() {
+            if (!pList) return;
+            pList.querySelectorAll('.practice-group-card').forEach(function (groupCard) {
+                var visibleCount = 0;
+                groupCard.querySelectorAll('.practice-qcard').forEach(function (qEl) {
+                    var qid = qEl.getAttribute('data-qid');
+                    var grp = qEl.getAttribute('data-pgroup');
+                    var fmt = qEl.getAttribute('data-pformat');
+                    var isAnswered = Object.prototype.hasOwnProperty.call(state.answers, qid);
+                    var filterMatch = (
+                        pFilter === 'all' ||
+                        pFilter === grp ||
+                        pFilter === fmt
+                    );
+                    var show = filterMatch && !(hideAnswered && isAnswered);
+                    qEl.hidden = !show;
+                    if (show) visibleCount += 1;
+                });
+                groupCard.hidden = (visibleCount === 0);
+            });
+        }
+
+        function updatePracticeScores() {
+            if (!pList) return;
+            var totalCorrect = 0;
+            var totalAnswered = 0;
+
+            pList.querySelectorAll('.practice-group-card').forEach(function (groupCard) {
+                var grp = groupCard.getAttribute('data-pgroup');
+                var pQuestions = groupCard.querySelectorAll('.practice-qcard');
+                var pCorrect = 0;
+                pQuestions.forEach(function (qEl) {
+                    var qid = qEl.getAttribute('data-qid');
+                    var ans = parseInt(qEl.getAttribute('data-answer'), 10);
+                    if (Object.prototype.hasOwnProperty.call(state.answers, qid)) {
+                        totalAnswered += 1;
+                        if (state.answers[qid] === ans) {
+                            totalCorrect += 1;
+                            pCorrect += 1;
+                        }
+                    }
+                });
+                var scoreEl = groupCard.querySelector('[data-pgscore="' + grp + '"]');
+                if (scoreEl) {
+                    scoreEl.textContent = pCorrect + ' / ' + pQuestions.length;
+                }
+            });
+
+            document.querySelectorAll('[data-practice-correct]').forEach(function (el) {
+                el.textContent = String(totalCorrect);
+            });
+            document.querySelectorAll('[data-practice-answered]').forEach(function (el) {
+                el.textContent = String(totalAnswered);
+            });
+        }
+
+        if (pToolbar && pList) {
+            pList.querySelectorAll('.practice-qcard').forEach(function (qEl) {
+                var qid = qEl.getAttribute('data-qid');
+                if (Object.prototype.hasOwnProperty.call(state.answers, qid)) {
+                    renderQuestion(qEl, state.answers[qid]);
+                }
+            });
+            updatePracticeScores();
+            applyPracticeFilters();
+
+            pToolbar.addEventListener('click', function (e) {
+                var pill = e.target.closest('[data-pfilter]');
+                if (pill) {
+                    pFilter = pill.getAttribute('data-pfilter');
+                    pToolbar.querySelectorAll('[data-pfilter]').forEach(function (b) {
+                        var active = b === pill;
+                        b.classList.toggle('is-active', active);
+                        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    });
+                    applyPracticeFilters();
+                    return;
+                }
+                var haBtn = e.target.closest('#practice-hide-answered');
+                if (haBtn) {
+                    hideAnswered = !hideAnswered;
+                    haBtn.classList.toggle('is-active', hideAnswered);
+                    haBtn.setAttribute('aria-pressed', hideAnswered ? 'true' : 'false');
+                    applyPracticeFilters();
+                    return;
+                }
+                if (e.target.closest('#practice-reset-all')) {
+                    pList.querySelectorAll('.practice-qcard').forEach(function (qEl) {
+                        delete state.answers[qEl.getAttribute('data-qid')];
+                        renderQuestion(qEl, null);
+                    });
+                    saveState(state);
+                    updatePracticeScores();
+                    applyPracticeFilters();
+                }
+            });
+
+            pList.addEventListener('click', function (e) {
+                var optBtn = e.target.closest('.cram-opt');
+                if (optBtn && !optBtn.disabled) {
+                    var qEl = optBtn.closest('.practice-qcard');
+                    if (!qEl) return;
+                    var qid = qEl.getAttribute('data-qid');
+                    var chosen = parseInt(optBtn.getAttribute('data-opt'), 10);
+                    state.answers[qid] = chosen;
+                    saveState(state);
+                    renderQuestion(qEl, chosen);
+                    updatePracticeScores();
+                    return;
+                }
+                var resetBtn = e.target.closest('[data-reset-pgroup]');
+                if (resetBtn) {
+                    var grp = resetBtn.getAttribute('data-reset-pgroup');
+                    var groupCard = pList.querySelector('.practice-group-card[data-pgroup="' + grp + '"]');
+                    if (!groupCard) return;
+                    groupCard.querySelectorAll('.practice-qcard').forEach(function (qEl) {
+                        delete state.answers[qEl.getAttribute('data-qid')];
+                        renderQuestion(qEl, null);
+                    });
+                    saveState(state);
+                    updatePracticeScores();
+                    applyPracticeFilters();
                 }
             });
         }

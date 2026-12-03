@@ -45,6 +45,8 @@ LEARN_DATA_FILE = DATA_DIR / "vocab_learn_2025_12.json"
 KANJI_LOGIC_FILE = DATA_DIR / "kanji_logic.json"
 # 5-day N3 cram content (tactics, top 50 grammar, 120 untaught vocab, 10 reading passages).
 CRAM_DATA_FILE = DATA_DIR / "cram_content.json"
+# JLPT-style practice question bank for cram.html (50 grammar + 120 vocab).
+CRAM_PRACTICE_FILE = DATA_DIR / "cram_practice.json"
 # Hand-verified contextual furigana overlay for cram.html ({base|reading} syntax).
 CRAM_FURIGANA_FILE = DATA_DIR / "cram_furigana.json"
 
@@ -409,15 +411,26 @@ def main():
     if not CRAM_DATA_FILE.exists():
         raise SystemExit(f"{CRAM_DATA_FILE} missing — the 5-day cram page needs it.")
     cram_data = json.loads(CRAM_DATA_FILE.read_text(encoding="utf-8"))
+    if not CRAM_PRACTICE_FILE.exists():
+        raise SystemExit(f"{CRAM_PRACTICE_FILE} missing — cram.html practice drills need it.")
+    cram_practice = json.loads(CRAM_PRACTICE_FILE.read_text(encoding="utf-8"))
     cram_furigana = load_cram_furigana()
     for key in ("meta", "tactics", "grammar", "vocab", "reading"):
         if key not in cram_data or not cram_data[key]:
             raise SystemExit(f"{CRAM_DATA_FILE} is missing required section: {key}")
+    for key in ("grammar", "vocab"):
+        if key not in cram_practice or not cram_practice[key]:
+            raise SystemExit(f"{CRAM_PRACTICE_FILE} is missing required section: {key}")
     cram_counts = {
         "grammar": len(cram_data["grammar"]),
         "vocab": len(cram_data["vocab"]),
         "passages": len(cram_data["reading"]),
         "questions": sum(len(p["questions"]) for p in cram_data["reading"]),
+        "practice_grammar": len(cram_practice["grammar"]),
+        "practice_vocab": len(cram_practice["vocab"]),
+        "practice_vocab_context": sum(1 for q in cram_practice["vocab"] if q.get("format") == "context"),
+        "practice_vocab_synonym": sum(1 for q in cram_practice["vocab"] if q.get("format") == "synonym"),
+        "practice": len(cram_practice["grammar"]) + len(cram_practice["vocab"]),
     }
 
     if DIST.exists():
@@ -540,12 +553,13 @@ def main():
     cram_env.filters["ruby"] = lambda s: render_ruby(s, cram_furigana, allow_u=False)
     cram_env.filters["ruby_u"] = lambda s: render_ruby(s, cram_furigana, allow_u=True)
     write(DIST / "cram.html", cram_env.get_template("cram.html").render(
-        cram=cram_data, cram_counts=cram_counts))
+        cram=cram_data, cram_practice=cram_practice, cram_counts=cram_counts))
     (DIST / "data").mkdir(parents=True, exist_ok=True)
     shutil.copy2(PRACTICE_DATA_FILE, DIST / "data" / PRACTICE_DATA_FILE.name)
     shutil.copy2(LEARN_DATA_FILE, DIST / "data" / LEARN_DATA_FILE.name)
     shutil.copy2(KANJI_LOGIC_FILE, DIST / "data" / KANJI_LOGIC_FILE.name)
     shutil.copy2(CRAM_DATA_FILE, DIST / "data" / CRAM_DATA_FILE.name)
+    shutil.copy2(CRAM_PRACTICE_FILE, DIST / "data" / CRAM_PRACTICE_FILE.name)
     if CRAM_FURIGANA_FILE.exists():
         shutil.copy2(CRAM_FURIGANA_FILE, DIST / "data" / CRAM_FURIGANA_FILE.name)
 

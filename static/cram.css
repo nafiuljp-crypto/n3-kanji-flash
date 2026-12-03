@@ -784,6 +784,48 @@ html[data-furigana="off"] ruby rt {
 .cram-explain.is-bad .ce-verdict { color: var(--color-error); }
 .ce-text { font-size: 0.88rem; line-height: 1.9; color: var(--color-text); }
 
+/* ---------- Section 5: Practice Drills ---------- */
+
+.rc-badge-grammar { background: var(--color-primary-filled, var(--color-primary)); }
+.rc-badge-vocab { background: #0f766e; }
+
+.practice-toolbar .cram-pill { line-height: 1.65; }
+.practice-toolbar .cram-pill.is-active rt { color: rgba(255, 255, 255, 0.92); }
+
+.practice-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.practice-group-card[hidden],
+.practice-qcard[hidden] { display: none; }
+
+.practice-questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.practice-qcard {
+    padding: 15px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+}
+
+.practice-qcard .cq-stem { white-space: pre-line; }
+
+.practice-qcard .cram-explain { background: var(--color-surface); }
+.practice-qcard .cram-explain.is-bad { background: var(--color-error-bg); }
+
+.ce-target {
+    font-size: 0.84rem;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+    line-height: 1.85;
+}
+
 @media (max-width: 620px) {
     .cram-head h1 { font-size: 1.4rem; }
     .cram-subnav { position: static; padding: 10px; }
@@ -792,4 +834,5 @@ html[data-furigana="off"] ruby rt {
     .attack-item { grid-template-columns: 1fr; gap: 4px; }
     .reading-card { padding: 15px 14px; }
     .cram-passage-box { padding: 13px 12px; font-size: 0.96rem; }
+    .practice-qcard { padding: 13px 12px; }
 }

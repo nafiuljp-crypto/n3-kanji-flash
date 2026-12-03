@@ -34,6 +34,7 @@
         <button type="button" class="cram-tab" data-section="grammar" aria-pressed="false">2. Grammar ({{ cram_counts.grammar }})</button>
         <button type="button" class="cram-tab" data-section="vocab" aria-pressed="false">3. Vocab ({{ cram_counts.vocab }})</button>
         <button type="button" class="cram-tab" data-section="reading" aria-pressed="false">4. Reading ({{ cram_counts.passages }})</button>
+        <button type="button" class="cram-tab" data-section="practice" aria-pressed="false">5. Practice ({{ cram_counts.practice }})</button>
     </div>
     <div class="cram-subnav-right">
         <button type="button" class="cram-furigana-toggle is-active" id="furigana-toggle" aria-pressed="true" title="Toggle furigana readings on/off">
@@ -43,10 +44,13 @@
         <div class="cram-live-pill" id="cram-top-score">
             Reading: <strong data-reading-correct>0</strong> / <span data-reading-total>{{ cram_counts.questions }}</span>
         </div>
+        <div class="cram-live-pill" id="cram-practice-top-score">
+            Practice: <strong data-practice-correct>0</strong> / <span data-practice-total>{{ cram_counts.practice }}</span>
+        </div>
     </div>
 </nav>
 
-<div id="cram-app" class="cram-app" data-total-questions="{{ cram_counts.questions }}" data-total-vocab="{{ cram_counts.vocab }}">
+<div id="cram-app" class="cram-app" data-total-questions="{{ cram_counts.questions }}" data-total-vocab="{{ cram_counts.vocab }}" data-total-practice="{{ cram_counts.practice }}">
 
     <!-- ==================== SECTION 1: EXAM TACTICS ==================== -->
     <section class="cram-section" id="sec-tactics" data-section-panel="tactics">
@@ -327,6 +331,110 @@
                 </div>
             </article>
             {% endfor %}
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 5: PRACTICE DRILLS ==================== -->
+    <section class="cram-section" id="sec-practice" data-section-panel="practice">
+        <div class="cram-sec-head">
+            <span class="cram-sec-eyebrow">Section 5 · {{ "実戦ドリル練習" | ruby }} ({{ cram_counts.practice }} JLPT N3 Questions · Instant Feedback)</span>
+            <h2>Practice Drills ({{ cram_counts.practice_grammar }} Grammar · {{ cram_counts.practice_vocab }} Vocab)</h2>
+            <p class="muted">One authentic JLPT-style question for every taught grammar pattern ({{ cram_counts.practice_grammar }}) and every untaught cram word ({{ cram_counts.practice_vocab }}: {{ cram_counts.practice_vocab_context }} {{ "文脈規定" | ruby }} + {{ cram_counts.practice_vocab_synonym }} {{ "言い換え類義" | ruby }}). Tap any option for immediate feedback and trap explanations.</p>
+        </div>
+
+        <div class="cram-toolbar practice-toolbar" id="practice-toolbar">
+            <div class="cram-pills" role="group" aria-label="Practice sets">
+                <button type="button" class="cram-pill is-active" data-pfilter="all" aria-pressed="true">All ({{ cram_counts.practice }})</button>
+                <button type="button" class="cram-pill" data-pfilter="grammar" aria-pressed="false">{{ "文法" | ruby }} Grammar ({{ cram_counts.practice_grammar }})</button>
+                <button type="button" class="cram-pill" data-pfilter="vocab" aria-pressed="false">{{ "語彙" | ruby }} Vocab ({{ cram_counts.practice_vocab }})</button>
+                <button type="button" class="cram-pill" data-pfilter="vocab-context" aria-pressed="false">{{ "文脈規定" | ruby }} ({{ cram_counts.practice_vocab_context }})</button>
+                <button type="button" class="cram-pill" data-pfilter="vocab-synonym" aria-pressed="false">{{ "言い換え類義" | ruby }} ({{ cram_counts.practice_vocab_synonym }})</button>
+            </div>
+            <div class="cram-toggles">
+                <button type="button" class="btn small ghost cram-toggle-btn" id="practice-hide-answered" aria-pressed="false">Unanswered only</button>
+                <span class="reading-score-pill" id="practice-score-pill">
+                    Score: <strong data-practice-correct>0</strong> / <span data-practice-answered>0</span> answered (of {{ cram_counts.practice }})
+                </span>
+                <button type="button" class="btn small ghost" id="practice-reset-all">Reset all</button>
+            </div>
+        </div>
+
+        <div class="practice-groups" id="practice-list">
+            <article class="reading-card practice-group-card" data-pgroup="grammar">
+                <header class="rc-header">
+                    <div class="rc-meta">
+                        <span class="rc-badge rc-badge-grammar">{{ "文法" | ruby }}</span>
+                        <span class="rc-subtype">Grammar Practice · {{ cram_counts.practice_grammar }} Questions (1 per taught pattern)</span>
+                    </div>
+                    <div class="rc-head-right">
+                        <span class="rc-score" data-pgscore="grammar">0 / {{ cram_counts.practice_grammar }}</span>
+                        <button type="button" class="btn small ghost rc-reset-btn" data-reset-pgroup="grammar">Reset</button>
+                    </div>
+                </header>
+                <h3 class="rc-title">Grammar Practice — {{ cram_counts.practice_grammar }} Patterns</h3>
+                <div class="practice-questions-list">
+                    {% for q in cram_practice.grammar %}
+                    <div class="cram-question practice-qcard" data-qid="{{ q.id }}" data-pgroup="grammar" data-pformat="grammar" data-answer="{{ q.answer }}">
+                        <div class="cq-head">
+                            <span class="cq-num">G{{ q.number }}</span>
+                            <span class="cq-type">{{ q.q_type }}</span>
+                        </div>
+                        <p class="cq-stem">{{ q.stem | ruby_u }}</p>
+                        <div class="cram-opts" role="group" aria-label="Grammar question {{ q.number }} options">
+                            {% for opt in q.options %}
+                            <button type="button" class="cram-opt" data-opt="{{ loop.index0 }}">
+                                <span class="opt-no">{{ loop.index }}</span>
+                                <span class="opt-text">{{ opt | ruby }}</span>
+                            </button>
+                            {% endfor %}
+                        </div>
+                        <div class="cram-explain" hidden>
+                            <div class="ce-verdict" data-verdict></div>
+                            <p class="ce-target">Target: <strong>{{ q.target_label | ruby }}</strong> ({{ q.grammar_id }})</p>
+                            <p class="ce-text">{{ q.explanation | ruby }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article class="reading-card practice-group-card" data-pgroup="vocab">
+                <header class="rc-header">
+                    <div class="rc-meta">
+                        <span class="rc-badge rc-badge-vocab">{{ "語彙" | ruby }}</span>
+                        <span class="rc-subtype">{{ "Vocab Practice · 120 Questions (60 文脈規定 + 60 言い換え類義)" | ruby }}</span>
+                    </div>
+                    <div class="rc-head-right">
+                        <span class="rc-score" data-pgscore="vocab">0 / {{ cram_counts.practice_vocab }}</span>
+                        <button type="button" class="btn small ghost rc-reset-btn" data-reset-pgroup="vocab">Reset</button>
+                    </div>
+                </header>
+                <h3 class="rc-title">Vocab Practice — {{ cram_counts.practice_vocab }} Untaught Words</h3>
+                <div class="practice-questions-list">
+                    {% for q in cram_practice.vocab %}
+                    <div class="cram-question practice-qcard" data-qid="{{ q.id }}" data-pgroup="vocab" data-pformat="vocab-{{ q.format }}" data-answer="{{ q.answer }}">
+                        <div class="cq-head">
+                            <span class="cq-num">V{{ q.number }}</span>
+                            <span class="cq-type">{{ q.q_type | ruby }}</span>
+                        </div>
+                        <p class="cq-stem">{{ q.stem | ruby_u }}</p>
+                        <div class="cram-opts" role="group" aria-label="Vocab question {{ q.number }} options">
+                            {% for opt in q.options %}
+                            <button type="button" class="cram-opt" data-opt="{{ loop.index0 }}">
+                                <span class="opt-no">{{ loop.index }}</span>
+                                <span class="opt-text">{{ opt | ruby }}</span>
+                            </button>
+                            {% endfor %}
+                        </div>
+                        <div class="cram-explain" hidden>
+                            <div class="ce-verdict" data-verdict></div>
+                            <p class="ce-target">Target: <strong>{{ q.target_word | ruby }}</strong> ({{ q.vocab_id }})</p>
+                            <p class="ce-text">{{ q.explanation | ruby }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
         </div>
     </section>
 

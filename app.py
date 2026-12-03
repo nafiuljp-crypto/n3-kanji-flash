@@ -118,16 +118,24 @@ def home(lang=None):
 @app.route("/cram.html")
 def cram_page():
     cram_path = DATA_DIR / "cram_content.json"
-    if not cram_path.exists():
+    practice_path = DATA_DIR / "cram_practice.json"
+    if not cram_path.exists() or not practice_path.exists():
         abort(404)
     cram_data = json.loads(cram_path.read_text(encoding="utf-8"))
+    cram_practice = json.loads(practice_path.read_text(encoding="utf-8"))
     cram_counts = {
         "grammar": len(cram_data.get("grammar", [])),
         "vocab": len(cram_data.get("vocab", [])),
         "passages": len(cram_data.get("reading", [])),
         "questions": sum(len(p.get("questions", [])) for p in cram_data.get("reading", [])),
+        "practice_grammar": len(cram_practice.get("grammar", [])),
+        "practice_vocab": len(cram_practice.get("vocab", [])),
+        "practice_vocab_context": sum(1 for q in cram_practice.get("vocab", []) if q.get("format") == "context"),
+        "practice_vocab_synonym": sum(1 for q in cram_practice.get("vocab", []) if q.get("format") == "synonym"),
+        "practice": len(cram_practice.get("grammar", [])) + len(cram_practice.get("vocab", [])),
     }
-    return render_template("cram.html", cram=cram_data, cram_counts=cram_counts)
+    return render_template("cram.html", cram=cram_data, cram_practice=cram_practice,
+                           cram_counts=cram_counts)
 
 
 @lang_route("/week/<int:week>/")

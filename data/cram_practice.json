@@ -1,0 +1,3313 @@
+{
+  "meta": {
+    "grammar_count": 50,
+    "vocab_count": 120,
+    "vocab_context_count": 60,
+    "vocab_synonym_count": 60,
+    "total_count": 170
+  },
+  "grammar": [
+    {
+      "id": "gp01",
+      "number": 1,
+      "grammar_id": "g01",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜によって / 〜による",
+      "stem": "この地域では、住んでいる場所（　）ごみを出す曜日が決まっている。",
+      "options": [
+        "によって",
+        "について",
+        "に対して",
+        "にとって"
+      ],
+      "answer": 0,
+      "explanation": "〜によって means 'depending on [variable]' and pairs naturally with 決まっている / 変わる. Tempting trap 〜にとって means 'from someone's standpoint' (evaluating good/bad), and 〜に対して marks an attitude/action directed toward a target."
+    },
+    {
+      "id": "gp02",
+      "number": 2,
+      "grammar_id": "g02",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜において / 〜における",
+      "stem": "新しい市民体育館（　）、来週の土曜日に地域のスポーツ大会が開かれます。",
+      "options": [
+        "について",
+        "において",
+        "に対して",
+        "によって"
+      ],
+      "answer": 1,
+      "explanation": "〜において is the formal equivalent of で marking an official event venue (市民体育館において…開かれます). 〜によって marks means or passive agent rather than a venue, and 〜に対して / 〜について mark targets or topics."
+    },
+    {
+      "id": "gp03",
+      "number": 3,
+      "grammar_id": "g03",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜にとって",
+      "stem": "日本語を学び始めたばかりの留学生（　）、漢字の読み方を一つずつ覚えるのは大変だ。",
+      "options": [
+        "に対して",
+        "にとって",
+        "として",
+        "について"
+      ],
+      "answer": 1,
+      "explanation": "〜にとって marks the person or group from whose standpoint an evaluation (便利だ, 大切だ) is made. 〜に対して marks the target of an action or attitude (not a judge's perspective), and 〜として expresses a role or capacity."
+    },
+    {
+      "id": "gp04",
+      "number": 4,
+      "grammar_id": "g04",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜に対して",
+      "stem": "店員は、どんなお客さん（　）いつも笑顔で挨拶している。",
+      "options": [
+        "として",
+        "によって",
+        "に対して",
+        "にとって"
+      ],
+      "answer": 2,
+      "explanation": "〜に対して marks the recipient/target toward whom an action or attitude (笑顔で挨拶する, 親切だ) is directed. 〜にとって would require an evaluative predicate from the customer's standpoint, and 〜として means 'in the capacity of a customer.'"
+    },
+    {
+      "id": "gp05",
+      "number": 5,
+      "grammar_id": "g05",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜について / 〜のことで",
+      "stem": "大学で日本の歴史（　）本を何冊も借りて読んだ。",
+      "options": [
+        "についての",
+        "にとっての",
+        "としての",
+        "について"
+      ],
+      "answer": 0,
+      "explanation": "When modifying a following noun (本), 〜について MUST take の (〜についての本, 'books about Japanese history'). Bare 〜について cannot link directly to 本, while 〜にとっての ('from the standpoint of') and 〜としての ('as') express the wrong relation."
+    },
+    {
+      "id": "gp06",
+      "number": 6,
+      "grammar_id": "g06",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜に比べて",
+      "stem": "今年の冬は、去年（　）雪がずっと少ない気がする。",
+      "options": [
+        "に比べて",
+        "に対して",
+        "にとって",
+        "について"
+      ],
+      "answer": 0,
+      "explanation": "〜に比べて ('compared to') pairs directly with degree-comparison adverbs like ずっと or もっと (去年と比べて/に比べて、ずっと少ない). 〜に対して contrasts two separate clauses rather than comparing one measurement on a scale."
+    },
+    {
+      "id": "gp07",
+      "number": 7,
+      "grammar_id": "g07",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜として",
+      "stem": "佐藤さんは、今年からこの町の中学校で英語の先生（　）働くことになった。",
+      "options": [
+        "について",
+        "として",
+        "にとって",
+        "によって"
+      ],
+      "answer": 1,
+      "explanation": "〜として indicates a role, occupation, or status ('work as an English teacher'). 〜にとって ('for'), 〜によって ('by/depending on'), and 〜について ('about') do not express acting in a role."
+    },
+    {
+      "id": "gp08",
+      "number": 8,
+      "grammar_id": "g08",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜を中心に",
+      "stem": "この博物館は、地元の伝統的な祭り（　）展示を行っている。",
+      "options": [
+        "を中心に",
+        "を中心で",
+        "にとって",
+        "に対して"
+      ],
+      "answer": 0,
+      "explanation": "〜を中心に ('centered/focusing mainly on') always takes を + に (Nを中心に). Trap 〜を中心で uses the wrong particle で, while 〜にとって and 〜に対して do not fit the focus of an exhibition."
+    },
+    {
+      "id": "gp09",
+      "number": 9,
+      "grammar_id": "g09",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜のほかに / 〜だけでなく〜も",
+      "stem": "山田さんはギターが上手な（　）、歌もプロのようにうまい。",
+      "options": [
+        "だけでなく",
+        "ばかりに",
+        "代わりに",
+        "ために"
+      ],
+      "answer": 0,
+      "explanation": "〜だけでなく〜も means 'not only A, but also B,' confirmed by 歌も ('singing too'). な-adjectives take な before だけでなく. 代わりに ('instead of') contradicts having both talents, and ばかりに introduces a regretful negative outcome."
+    },
+    {
+      "id": "gp10",
+      "number": 10,
+      "grammar_id": "g10",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "複合助詞（からなら・でなら・にしか・からの・にまで）",
+      "stem": "友「明日、引っ越しの手伝いをお願いできないかな。」\n私「午前中は用事があるんだけど、昼過ぎ（　）手伝いに行けるよ。」",
+      "options": [
+        "までなら",
+        "からしか",
+        "からなら",
+        "までしか"
+      ],
+      "answer": 2,
+      "explanation": "Stacked particle からなら combines 'from [time]' (昼過ぎから) + conditional 'if' (なら): 'if it's from after noon, I can help.' までなら ('if it's until noon') clashes with being busy in the morning, and 〜しか requires a negative ending."
+    },
+    {
+      "id": "gp11",
+      "number": 11,
+      "grammar_id": "g11",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜しか〜ない",
+      "stem": "冷蔵庫を開けてみたが、牛乳と卵（　）入っていなかった。",
+      "options": [
+        "だけ",
+        "しか",
+        "ばかり",
+        "ほど"
+      ],
+      "answer": 1,
+      "explanation": "〜しか〜ない ('only / nothing but') pairs obligatorily with the negative verb 入っていなかった. Trap だけ + negative (だけ入っていなかった) would invert the meaning to 'only milk and eggs were missing.'"
+    },
+    {
+      "id": "gp12",
+      "number": 12,
+      "grammar_id": "g12",
+      "family": "particles",
+      "family_label": "Particles & Formal",
+      "q_type": "Grammar · Particles & Formal",
+      "target_label": "〜ぐらいで / 〜ぐらいしか（vs ごろ）",
+      "stem": "家から最寄りの駅までは、歩いて10分（　）着きます。",
+      "options": [
+        "ごろで",
+        "ぐらいで",
+        "ごろに",
+        "ぐらいに"
+      ],
+      "answer": 1,
+      "explanation": "ぐらい attaches to durations/quantities (10分ぐらい) and で marks the time needed to finish/arrive (10分ぐらいで着きます). ごろ ONLY attaches to clock/calendar points (10時ごろ), never durations like 10分."
+    },
+    {
+      "id": "gp13",
+      "number": 13,
+      "grammar_id": "g13",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜てくる / 〜ていく",
+      "stem": "「ちょっと寒いから、部屋の上着を（　）。ここで待っていて。」",
+      "options": [
+        "取ってくる",
+        "取っていく",
+        "取っていった",
+        "取ってあった"
+      ],
+      "answer": 0,
+      "explanation": "〜てくる here means 'go do something and come back to this spot,' matching 'wait right here.' 取っていく implies leaving and not coming back here; 取っていった is past tense; 取ってあった describes an already-completed state."
+    },
+    {
+      "id": "gp14",
+      "number": 14,
+      "grammar_id": "g14",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜ところだ（る・ている・た）",
+      "stem": "A「昼ご飯、もう食べた？」\nB「ううん、これから食べに（　）なんだ。一緒に行かない？」",
+      "options": [
+        "行ったばかり",
+        "行っているところ",
+        "行ったところ",
+        "行くところ"
+      ],
+      "answer": 3,
+      "explanation": "The time cue これから ('from now / about to') requires dictionary-form V-るところ ('just about to go'). Past forms (行ったところ / 行ったばかり) and progressive (行っているところ) contradict both これから and the invitation to go together."
+    },
+    {
+      "id": "gp15",
+      "number": 15,
+      "grammar_id": "g15",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜ようになる",
+      "stem": "水泳教室に半年通ったら、25メートル続けて（　）。",
+      "options": [
+        "泳ぐことにした",
+        "泳ぐようにしている",
+        "泳げるようになった",
+        "泳げることにした"
+      ],
+      "answer": 2,
+      "explanation": "Potential verb + ようになる expresses acquiring an ability over time ('came to be able to swim 25m'). ことにした marks a one-time personal decision rather than gained skill, and ようにしている expresses an ongoing conscious effort."
+    },
+    {
+      "id": "gp16",
+      "number": 16,
+      "grammar_id": "g16",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜ようにする / 〜ようにしている",
+      "stem": "健康診断で先生に注意されたので、最近は寝る前にスマートフォンを（　）。",
+      "options": [
+        "見ないところだ",
+        "見ないようにしている",
+        "見ないことになっている",
+        "見ないようになった"
+      ],
+      "answer": 1,
+      "explanation": "V-ない＋ようにしている expresses a sustained personal effort/habit ('making an effort not to look at...'). ようになった describes an automatic shift (usually 〜なくなった), and ことになっている refers to an external rule/schedule."
+    },
+    {
+      "id": "gp17",
+      "number": 17,
+      "grammar_id": "g17",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜ことにする / 〜ことにしている",
+      "stem": "家族と相談したうえで、来年の春から田舎へ引っ越す（　）。",
+      "options": [
+        "ところだった",
+        "ように見えた",
+        "ようになった",
+        "ことにした"
+      ],
+      "answer": 3,
+      "explanation": "V-る＋ことにした indicates a deliberate decision made by the speaker/family (reinforced by 相談したうえで, 'after consulting'). ようになった expresses a gradual non-volitional change, not a planned choice."
+    },
+    {
+      "id": "gp18",
+      "number": 18,
+      "grammar_id": "g18",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜たびに",
+      "stem": "夏休みに撮った家族の写真を（　）、楽しかった海での思い出がよみがえる。",
+      "options": [
+        "見たせいで",
+        "見たばかりに",
+        "見るたびに",
+        "見ているうちに"
+      ],
+      "answer": 2,
+      "explanation": "V-辞書形＋たびに means 'every time I do A, B happens.' 見ているうちに ('while looking') describes a single ongoing period rather than repeated triggers, while 見たばかりに and 見たせいで carry negative regret/blame."
+    },
+    {
+      "id": "gp19",
+      "number": 19,
+      "grammar_id": "g19",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜うちに",
+      "stem": "店員「このスープは、（　）召し上がってくださいね。」",
+      "options": [
+        "冷めないたびに",
+        "冷めないうちに",
+        "冷めないせいで",
+        "冷めないまま"
+      ],
+      "answer": 1,
+      "explanation": "V-ない＋うちに means 'before [an undesired change happens] / while it is still...' ('before it gets cold'). たびに never attaches to negative verbs to mean 'before,' and まま/せいで do not fit a polite prompt to eat warm soup."
+    },
+    {
+      "id": "gp20",
+      "number": 20,
+      "grammar_id": "g20",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜にしたがって",
+      "stem": "川の上流へ向かって歩く（　）、水の音が大きくなってきた。",
+      "options": [
+        "たびに",
+        "わりに",
+        "ままに",
+        "にしたがって"
+      ],
+      "answer": 3,
+      "explanation": "〜にしたがって expresses two parallel, gradual changes ('as we walked further upstream, the sound of water grew louder'). たびに fits repeated separate events rather than one continuous progression, and わりに signals unexpected contrast."
+    },
+    {
+      "id": "gp21",
+      "number": 21,
+      "grammar_id": "g21",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜たばかり",
+      "stem": "先月引っ越してきた（　）ので、この辺りの地理がまだよくわかりません。",
+      "options": [
+        "ところな",
+        "はずな",
+        "ばかりな",
+        "ままな"
+      ],
+      "answer": 2,
+      "explanation": "V-たばかり works for weeks/months ago (先月) when the event still feels recent to the speaker (taking な before ので). Trap たところ is restricted to seconds or minutes ago and clashes with 先月."
+    },
+    {
+      "id": "gp22",
+      "number": 22,
+      "grammar_id": "g22",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "〜たまま",
+      "stem": "電気を（　）出かけてしまったので、夜帰ってから気づいてびっくりした。",
+      "options": [
+        "つけておき",
+        "つけながら",
+        "つけたまま",
+        "ついたまま"
+      ],
+      "answer": 2,
+      "explanation": "Transitive つける matches the object particle 電気を, and 〜たまま expresses leaving it in that state unintentionally. Intransitive ついた clashes with を; つけておき ('do intentionally in advance') contradicts being surprised later."
+    },
+    {
+      "id": "gp23",
+      "number": 23,
+      "grammar_id": "g23",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "V-ずに",
+      "stem": "店員に何も確認（　）高い機械を買ってしまい、家で困った。",
+      "options": [
+        "せずに",
+        "したまま",
+        "しずに",
+        "しなくて"
+      ],
+      "answer": 0,
+      "explanation": "V-ずに means 'without doing A,' and する conjugates irregularly to せずに (NEVER しずに). Trap しなくて expresses cause/reason rather than 'without checking,' and したまま means 'leaving it confirmed.'"
+    },
+    {
+      "id": "gp24",
+      "number": 24,
+      "grammar_id": "g24",
+      "family": "time",
+      "family_label": "Time & Change",
+      "q_type": "Grammar · Time & Change",
+      "target_label": "複合動詞（V-続ける・V-だす・V-終わる・V-直す）",
+      "stem": "さっき書いたメールに間違いが見つかったので、最初から（　）ことにした。",
+      "options": [
+        "書き終わる",
+        "書きだす",
+        "書き直す",
+        "書き続ける"
+      ],
+      "answer": 2,
+      "explanation": "Compound verb V-ます＋直す means 'redo / do over again' (書き直す = rewrite after spotting a mistake). 書き続ける ('keep writing'), 書きだす ('suddenly start writing'), and 書き終わる ('finish writing') do not fix an earlier draft."
+    },
+    {
+      "id": "gp25",
+      "number": 25,
+      "grammar_id": "g25",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "〜てあげる / 〜てくれる / 〜てもらう",
+      "stem": "重い荷物を運んでいたら、同じマンションの人が手伝って（　）。",
+      "options": [
+        "やった",
+        "もらった",
+        "くれた",
+        "あげた"
+      ],
+      "answer": 2,
+      "explanation": "When another person is the grammatical subject (同じマンションの人が) and helps the speaker, the verb MUST be てくれる. てあげる / てやる mean the speaker helped someone else; てもらう requires the receiver (私が) as subject."
+    },
+    {
+      "id": "gp26",
+      "number": 26,
+      "grammar_id": "g26",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "〜ていただけませんか / 〜てもらえませんか",
+      "stem": "すみません、この申込書の書き方がわからないので、少し教えて（　）。",
+      "options": [
+        "さしあげませんか",
+        "あげませんか",
+        "いただきませんか",
+        "いただけませんか"
+      ],
+      "answer": 3,
+      "explanation": "Polite requests use the potential humble negative question 〜ていただけませんか ('Could you please...?'). Non-potential いただきませんか is not a polite request form, and あげませんか / さしあげませんか reverse the direction (offering to teach)."
+    },
+    {
+      "id": "gp27",
+      "number": 27,
+      "grammar_id": "g27",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "受身（〜られる）",
+      "stem": "週末に休むつもりだったが、店長に急なアルバイトを（　）、断ることができなかった。",
+      "options": [
+        "頼んで",
+        "頼ませて",
+        "頼んでくれて",
+        "頼まれて"
+      ],
+      "answer": 3,
+      "explanation": "店長に…頼まれて uses passive voice ('was asked by the manager'), matching the reluctant inability 断ることができなかった. Active 頼んで reverses who asked whom; causative 頼ませて means forcing the manager to ask; てくれて implies a welcome favor."
+    },
+    {
+      "id": "gp28",
+      "number": 28,
+      "grammar_id": "g28",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "可能形（〜られる / 〜える）",
+      "stem": "昨夜は隣の部屋がうるさくて、朝までほとんど（　）。",
+      "options": [
+        "眠らなかった",
+        "眠れなかった",
+        "眠らせなかった",
+        "眠られなかった"
+      ],
+      "answer": 1,
+      "explanation": "Noise prevented the ability to sleep, requiring the negative potential 眠れなかった ('couldn't sleep'). 眠らなかった means choosing not to sleep; 眠らせなかった means stopping someone else from sleeping; 眠られなかった is passive rather than potential."
+    },
+    {
+      "id": "gp29",
+      "number": 29,
+      "grammar_id": "g29",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "使役（〜させる）",
+      "stem": "留学先から元気に帰ってきて、両親を（　）たいと思っている。",
+      "options": [
+        "安心され",
+        "安心させ",
+        "安心し",
+        "安心でき"
+      ],
+      "answer": 1,
+      "explanation": "両親を安心させたい uses the causative 〜させる ('make my parents feel relieved'), required because 両親 is marked with を. Plain 安心し takes が/に (the speaker feels relieved), while passive され and potential でき do not take 両親を."
+    },
+    {
+      "id": "gp30",
+      "number": 30,
+      "grammar_id": "g30",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "〜てしまう",
+      "stem": "テストの時間配分を間違えて、最後の2問を解くことができずに（　）。",
+      "options": [
+        "終わってあった",
+        "終わってみた",
+        "終わっておいた",
+        "終わってしまった"
+      ],
+      "answer": 3,
+      "explanation": "〜てしまった expresses an unintended or regretful completion ('ended up finishing without solving the last 2 questions'). ておく implies advance preparation, てある requires a transitive resulting state, and てみた means trying something out."
+    },
+    {
+      "id": "gp31",
+      "number": 31,
+      "grammar_id": "g31",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "〜ておく / 〜てある",
+      "stem": "テーブルの上にメモが（　）から、先に見ておいてね。",
+      "options": [
+        "置いてある",
+        "置いておく",
+        "置いてみる",
+        "置いていく"
+      ],
+      "answer": 0,
+      "explanation": "Nが＋他動詞てある describes a state that someone prepared earlier and remains visible ('a memo is sitting there'). ておく / ていく / てみる take を for an action someone will perform, clashing with メモが already being there."
+    },
+    {
+      "id": "gp32",
+      "number": 32,
+      "grammar_id": "g32",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "〜てみる",
+      "stem": "友達におすすめされた店が気になったので、今度の休みに一度（　）つもりだ。",
+      "options": [
+        "行ってしまう",
+        "行ってある",
+        "行っておく",
+        "行ってみる"
+      ],
+      "answer": 3,
+      "explanation": "〜てみる means 'try doing something to see what it's like,' matching 一度 ('once') and a curious recommendation. ておく is for advance preparation, てしまう implies regret/completion, and てある cannot attach to intransitive 行く."
+    },
+    {
+      "id": "gp33",
+      "number": 33,
+      "grammar_id": "g33",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "〜てほしい / 〜たがる",
+      "stem": "うちの猫は外に出るのが大好きで、ドアの前に立つとすぐ外に（　）。",
+      "options": [
+        "出たがる",
+        "出てほしい",
+        "出たい",
+        "出てもらう"
+      ],
+      "answer": 0,
+      "explanation": "For a 3rd person or pet (うちの猫は) showing desire through behavior, Japanese uses V-ます＋たがる (出たがる), NEVER plain 〜たい (reserved for 1st person). 出てほしい means wanting someone else to go out."
+    },
+    {
+      "id": "gp34",
+      "number": 34,
+      "grammar_id": "g34",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "〜てよかった / 〜といい",
+      "stem": "明日は楽しみにしていたハイキングの日だ。朝からいい天気に（　）なあ。",
+      "options": [
+        "なったほうがいい",
+        "なるといい",
+        "なればよかった",
+        "なってよかった"
+      ],
+      "answer": 1,
+      "explanation": "〜といい expresses a forward-looking wish ('I hope it turns out to be nice weather tomorrow'). なってよかった (past relief), なればよかった ('wish it had been'), and なったほうがいい all refer to past or advice and clash with 明日."
+    },
+    {
+      "id": "gp35",
+      "number": 35,
+      "grammar_id": "g35",
+      "family": "voice",
+      "family_label": "Voice & Favors",
+      "q_type": "Grammar · Voice & Favors",
+      "target_label": "V-やすい / V-にくい",
+      "stem": "このペンは持ちやすくて滑らかに書けるので、長い会議でもメモが（　）。",
+      "options": [
+        "取られにくい",
+        "取るやすい",
+        "取りにくい",
+        "取りやすい"
+      ],
+      "answer": 3,
+      "explanation": "V-やすい ('easy to...') attaches directly to the V-ます stem (取り＋やすい). Conjugation trap 取るやすい leaves the verb in dictionary form, while 取りにくい and passive 取られにくい fail on meaning and voice."
+    },
+    {
+      "id": "gp36",
+      "number": 36,
+      "grammar_id": "g36",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "逆接接続詞（でも・ただ・ところが・それでも）",
+      "stem": "天気を調べてから傘を持たずに出かけた。（　）、昼ごろになって急に雨が降りだしてしまった。",
+      "options": [
+        "つまり",
+        "ところが",
+        "そのうえ",
+        "それで"
+      ],
+      "answer": 1,
+      "explanation": "ところが ('however / contrary to expectation') signals the sharp pivot between expecting clear skies and sudden rain. それで ('therefore'), そのうえ ('moreover'), and つまり ('in other words') do not express an unexpected reversal."
+    },
+    {
+      "id": "gp37",
+      "number": 37,
+      "grammar_id": "g37",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "添加・転換接続詞（そのうえ・それから・つまり・例えば）",
+      "stem": "駅前の新しい図書館は本が多くて席も広い。（　）、夜9時まで開いているので仕事帰りにも立ち寄れる。",
+      "options": [
+        "ただし",
+        "ところが",
+        "それでも",
+        "そのうえ"
+      ],
+      "answer": 3,
+      "explanation": "そのうえ ('moreover / on top of that') stacks an additional same-polarity point (cheap & close + big supermarket nearby). ところが and それでも introduce contrasts, and ただし introduces an exception or condition."
+    },
+    {
+      "id": "gp38",
+      "number": 38,
+      "grammar_id": "g38",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "指示詞・照応（その・あの・そこ・そういう vs 無冠詞）",
+      "stem": "昨日、駅で重い荷物を持って階段を上ろうとしていたら、後ろを歩いていた（　）が「持ちましょうか」と声をかけてくれた。",
+      "options": [
+        "その人",
+        "この人",
+        "あの人",
+        "人"
+      ],
+      "answer": 3,
+      "explanation": "When a person is introduced into a narrative for the very first time (no prior mention), Japanese uses the bare noun 人, NOT その人. Demonstratives その/あの/この require prior mention or shared reference."
+    },
+    {
+      "id": "gp39",
+      "number": 39,
+      "grammar_id": "g39",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "〜のだ / 〜んです / 〜のは〜からだ",
+      "stem": "私が毎日朝5時に起きている（　）、通勤電車が混む前に会社に着きたいからだ。",
+      "options": [
+        "のに",
+        "ことは",
+        "のは",
+        "ので"
+      ],
+      "answer": 2,
+      "explanation": "The explanatory cleft frame is [clause] のは [reason] からだ ('the reason I wake up at 5 is because...'). ことは…からだ does not form a reason-explanation clause, and のに / ので conflict with からだ at the end."
+    },
+    {
+      "id": "gp40",
+      "number": 40,
+      "grammar_id": "g40",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "〜そうだ / 〜そうにない（様態 vs 伝聞）",
+      "stem": "空が急に暗くなって冷たい風が吹いてきた。今にも雨が（　）。",
+      "options": [
+        "降りそうにない",
+        "降ったそうだ",
+        "降るそうだ",
+        "降りそうだ"
+      ],
+      "answer": 3,
+      "explanation": "V-ます＋そうだ expresses imminent visual appearance ('looks like it is about to rain any second'), matching 今にも and dark clouds. Plain 降るそうだ / 降ったそうだ mean hearsay ('I heard that...'), and 降りそうにない reverses the sign."
+    },
+    {
+      "id": "gp41",
+      "number": 41,
+      "grammar_id": "g41",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "〜みたいだ / 〜らしい / 〜はずがない",
+      "stem": "その映画は先週からずっと人気で毎日満席なのだから、当日券が簡単に（　）。",
+      "options": [
+        "買えるはずがない",
+        "買えないはずがない",
+        "買えるところだ",
+        "買えるはずだ"
+      ],
+      "answer": 0,
+      "explanation": "〜なのだから ('given the obvious fact that...') pairs with 〜はずがない ('there is no way same-day tickets can easily be bought'). 買えるはずだ and double-negative 買えないはずがない reverse the logic against 毎日満席."
+    },
+    {
+      "id": "gp42",
+      "number": 42,
+      "grammar_id": "g42",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "〜ほど〜ない / 〜ば〜ほど",
+      "stem": "この仕事は経験を（　）、細かいコツがわかっておもしろくなる。",
+      "options": [
+        "積めば積むほど",
+        "積んだわりに",
+        "積むばかりで",
+        "積んだほど"
+      ],
+      "answer": 0,
+      "explanation": "V-ば＋V-るほど means 'the more you do A, the more B' ('the more experience you build, the more interesting it gets'). 積んだほど fails to express progressive correlation; 積むばかりで carries a worsening nuance; 積んだわりに means 'despite accumulating.'"
+    },
+    {
+      "id": "gp43",
+      "number": 43,
+      "grammar_id": "g43",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "〜おかげで / 〜せいで / 〜ために",
+      "stem": "無事に入学試験に合格できたのは、毎日応援してくれた家族の（　）。",
+      "options": [
+        "ためです",
+        "おかげです",
+        "せいです",
+        "ところです"
+      ],
+      "answer": 1,
+      "explanation": "〜のおかげです expresses gratitude for a positive outcome (passing the exam). Trap せいです blames someone for a BAD result, and 家族のためです means 'for the benefit of my family' rather than 'thanks to my family.'"
+    },
+    {
+      "id": "gp44",
+      "number": 44,
+      "grammar_id": "g44",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "疑問詞＋か / 疑問詞＋も / どれだけ〜か",
+      "stem": "初めて自分で料理を作ってみて、毎日食事を用意することが（　）大変かよくわかった。",
+      "options": [
+        "いつでも",
+        "どうして",
+        "どれだけ",
+        "どちらが"
+      ],
+      "answer": 2,
+      "explanation": "Embedded degree question どれだけ〜か means 'how very [hard] it is.' どうして ('why') asks for a reason rather than degree, どちらが requires two choices, and いつでも cannot pair with 大変か to express intensity."
+    },
+    {
+      "id": "gp45",
+      "number": 45,
+      "grammar_id": "g45",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "〜のに / 〜ても / 〜たとしても",
+      "stem": "目覚ましを3つもかけた（　）、朝まったく起きられなかった。",
+      "options": [
+        "から",
+        "たとしても",
+        "のに",
+        "ても"
+      ],
+      "answer": 2,
+      "explanation": "〜のに expresses frustration or surprise over an actual past fact ('even though I set 3 alarms, I couldn't wake up'). Hypothetical ても and たとしても ('even if I were to / even supposing I had') do not report an actual past event, and から reverses the logic."
+    },
+    {
+      "id": "gp46",
+      "number": 46,
+      "grammar_id": "g46",
+      "family": "modality",
+      "family_label": "Modality & Conjunctions",
+      "q_type": "Grammar · Modality & Conjunctions",
+      "target_label": "必須副詞（ついに・いつのまにか・ちっとも〜ない・必ずしも〜ない・どちらかというと）",
+      "stem": "何度も失敗を繰り返したが、諦めずに練習を続けて（　）大会で優勝することができた。",
+      "options": [
+        "ついに",
+        "いつのまにか",
+        "必ずしも",
+        "ちっとも"
+      ],
+      "answer": 0,
+      "explanation": "ついに ('finally / at last') marks a long-awaited achievement after persistent effort. ちっとも and 必ずしも require negative endings; いつのまにか ('before one knew it') implies passive unawareness rather than hard-won success."
+    },
+    {
+      "id": "gp47",
+      "number": 47,
+      "grammar_id": "g47",
+      "family": "keigo",
+      "family_label": "Keigo & Casual",
+      "q_type": "Grammar · Keigo & Casual",
+      "target_label": "尊敬語（なさる・めしあがる・いらっしゃる・ご〜になれる）",
+      "stem": "学生「山田先生、明日も大学に（　）か。」",
+      "options": [
+        "おります",
+        "まいります",
+        "いらっしゃいます",
+        "申します"
+      ],
+      "answer": 2,
+      "explanation": "Addressing the professor directly requires the respectful verb いらっしゃいます ('will you be / come'). まいります ('go/come'), おります ('be'), and 申します ('say/be called') are humble forms reserved exclusively for yourself or your in-group."
+    },
+    {
+      "id": "gp48",
+      "number": 48,
+      "grammar_id": "g48",
+      "family": "keigo",
+      "family_label": "Keigo & Casual",
+      "q_type": "Grammar · Keigo & Casual",
+      "target_label": "謙譲語・丁寧語（いただく・おる・申す・お〜する・でございます）",
+      "stem": "電話で他社の人に対して：\n「申し訳ございませんが、担当の鈴木はただいま席を外して（　）。」",
+      "options": [
+        "おります",
+        "ございます",
+        "いらっしゃいます",
+        "なさいます"
+      ],
+      "answer": 0,
+      "explanation": "When speaking to an outside caller (他社の人), your own colleague (鈴木) is in-group, so you MUST use humble おります, NEVER respectful いらっしゃいます. なさいます is also respectful, and 席を外してございます is ungrammatical here."
+    },
+    {
+      "id": "gp49",
+      "number": 49,
+      "grammar_id": "g49",
+      "family": "keigo",
+      "family_label": "Keigo & Casual",
+      "q_type": "Grammar · Keigo & Casual",
+      "target_label": "口語縮約（〜てる・〜ちゃう・〜とく・〜てく・〜たって）",
+      "stem": "姉「冷蔵庫のプリン、まだ残ってる？」\n弟「ごめん、さっきおなかがすいて全部（　）！」",
+      "options": [
+        "食べとくよ",
+        "食べちゃった",
+        "食べたって",
+        "食べてくよ"
+      ],
+      "answer": 1,
+      "explanation": "〜ちゃう is the casual spoken contraction of 〜てしまう ('ended up eating it all'), matching さっき (past) and ごめん. 食べとくよ (ておく, future prep) and 食べてくよ (ていく) clash with past さっき; 食べたって means 'even if I ate.'"
+    },
+    {
+      "id": "gp50",
+      "number": 50,
+      "grammar_id": "g50",
+      "family": "keigo",
+      "family_label": "Keigo & Casual",
+      "q_type": "Grammar · Keigo & Casual",
+      "target_label": "〜って / 〜なんか / なんて〜んだろう",
+      "stem": "友人「ねえ、来週の土曜日、みんなで海へ行く（　）本当？」",
+      "options": [
+        "なんか",
+        "しか",
+        "ほど",
+        "って"
+      ],
+      "answer": 3,
+      "explanation": "Casual quotative/hearsay 〜って replaces 〜ということ / 〜と聞いたけど ('I heard everyone's going to the beach next Saturday—is it true?'). なんか attaches to noun examples for suggestions, しか needs a negative verb, and ほど marks degree."
+    }
+  ],
+  "vocab": [
+    {
+      "id": "vp001",
+      "number": 1,
+      "vocab_id": "v001",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "可能",
+      "target_reading": "かのう",
+      "stem": "飛行機の予約のキャンセルは出発日の3日前まで<u>可能だ</u>が、手数料が500円かかる。",
+      "options": [
+        "できる",
+        "禁止だ",
+        "無料だ",
+        "必要だ"
+      ],
+      "answer": 0,
+      "explanation": "可能だ means 'possible / able to be done' (できる). Tempting trap 無料だ ('free') fails because the sentence explicitly states a 500-yen fee applies; 必要だ ('necessary') and 禁止だ ('prohibited') distort the meaning."
+    },
+    {
+      "id": "vp002",
+      "number": 2,
+      "vocab_id": "v002",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "諦める",
+      "target_reading": "あきらめる",
+      "stem": "吹雪が強くなってきたので、今日は頂上まで登るのを<u>諦める</u>ことにした。",
+      "options": [
+        "やめる",
+        "続ける",
+        "決める",
+        "急ぐ"
+      ],
+      "answer": 0,
+      "explanation": "諦める means 'to give up / abandon' (やめる). 続ける ('continue') is the opposite, and 急ぐ / 決める do not fit calling off a climb due to a blizzard."
+    },
+    {
+      "id": "vp003",
+      "number": 3,
+      "vocab_id": "v003",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "悔しい",
+      "target_reading": "くやしい",
+      "stem": "あと1点取れれば決勝に進めたのに負けてしまって、本当に（　）。",
+      "options": [
+        "恥ずかしい",
+        "羨ましい",
+        "悔しい",
+        "懐かしい"
+      ],
+      "answer": 2,
+      "explanation": "悔しい expresses bitter frustration or regret after narrowly losing a match. 恥ずかしい means 'embarrassed/ashamed' rather than competitive frustration, while 懐かしい ('nostalgic') and 羨ましい ('envious') do not fit."
+    },
+    {
+      "id": "vp004",
+      "number": 4,
+      "vocab_id": "v004",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "退屈",
+      "target_reading": "たいくつ",
+      "stem": "休日に外へ出られず、テレビばかり見て過ごすのはとても<u>退屈な</u>時間だった。",
+      "options": [
+        "安心な",
+        "にぎやかな",
+        "大切な",
+        "つまらない"
+      ],
+      "answer": 3,
+      "explanation": "退屈な means 'boring / tedious' (つまらない). にぎやかな ('lively'), 大切な ('precious'), and 安心な ('reassuring') fail to match sitting indoors with nothing interesting to do."
+    },
+    {
+      "id": "vp005",
+      "number": 5,
+      "vocab_id": "v005",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "通知",
+      "target_reading": "つうち",
+      "stem": "採用試験の結果は、来週の月曜日までにメールで（　）いたします。",
+      "options": [
+        "相談",
+        "案内",
+        "通知",
+        "質問"
+      ],
+      "answer": 2,
+      "explanation": "通知 means official notification (sending out exam or application results). 案内 means guiding someone or announcing an event/place rather than delivering pass/fail results; 相談 ('consult') and 質問 ('question') do not fit."
+    },
+    {
+      "id": "vp006",
+      "number": 6,
+      "vocab_id": "v006",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "中古",
+      "target_reading": "ちゅうこ",
+      "stem": "新品のカメラはとても高かったので、駅前の店で<u>中古</u>のものを探して買った。",
+      "options": [
+        "だれかが前に使った",
+        "外国から輸入された",
+        "今年新しく発売された",
+        "壊れて動かない"
+      ],
+      "answer": 0,
+      "explanation": "中古 means 'secondhand / previously used' (だれかが前に使った), contrasting directly with 新品 ('brand new'). The other options confuse used goods with broken, newly released, or imported goods."
+    },
+    {
+      "id": "vp007",
+      "number": 7,
+      "vocab_id": "v007",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "恋しい",
+      "target_reading": "こいしい",
+      "stem": "留学して半年が過ぎ、最近は母が作ってくれた温かい家庭料理がとても（　）。",
+      "options": [
+        "寂しい",
+        "恋しい",
+        "厳しい",
+        "悔しい"
+      ],
+      "answer": 1,
+      "explanation": "恋しい expresses missing or longing for someone/something dear (家庭料理が恋しい). Trap 寂しい ('lonely') describes feeling alone or a deserted place, NOT longing for food marked by が."
+    },
+    {
+      "id": "vp008",
+      "number": 8,
+      "vocab_id": "v008",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "短気",
+      "target_reading": "たんき",
+      "stem": "弟は（　）な性格なので、レジで少し待たされただけでもすぐ怒りだす。",
+      "options": [
+        "短気",
+        "素直",
+        "陽気",
+        "短期"
+      ],
+      "answer": 0,
+      "explanation": "短気 (たんき) means 'short-tempered / quick to anger.' Classic false-friend trap 短期 shares the exact reading たんき but means 'short-term' (duration), while 陽気 ('cheerful') and 素直 ('mild/obedient') mean the opposite."
+    },
+    {
+      "id": "vp009",
+      "number": 9,
+      "vocab_id": "v009",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "高価",
+      "target_reading": "こうか",
+      "stem": "祖父が大切にしていた部屋の花瓶は、とても<u>高価な</u>ものだったそうだ。",
+      "options": [
+        "丈夫で割れにくい",
+        "重くて大きい",
+        "見た目が古い",
+        "値段が高い"
+      ],
+      "answer": 3,
+      "explanation": "高価 means 'high-priced / expensive' (値段が高い). 古い ('old'), 重くて大きい ('heavy and big'), and 丈夫 ('sturdy') describe physical traits rather than monetary value."
+    },
+    {
+      "id": "vp010",
+      "number": 10,
+      "vocab_id": "v010",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "ばらばら",
+      "target_reading": "ばらばら",
+      "stem": "クラス全員に旅行先を聞いたが、希望が（　）でなかなか一つに決まらなかった。",
+      "options": [
+        "うっかり",
+        "ぴったり",
+        "はっきり",
+        "ばらばら"
+      ],
+      "answer": 3,
+      "explanation": "ばらばら means 'scattered / all over the place / inconsistent,' explaining why they couldn't agree on one place. ぴったり ('exact match') and はっきり ('clear') work against failing to reach consensus."
+    },
+    {
+      "id": "vp011",
+      "number": 11,
+      "vocab_id": "v011",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "仲",
+      "target_reading": "なか",
+      "stem": "近所の佐藤さんとは小学生のころから（　）がよく、今でも週末によく食事に行く。",
+      "options": [
+        "調子",
+        "仲",
+        "気分",
+        "関係"
+      ],
+      "answer": 1,
+      "explanation": "仲がよく / 仲がいい is the fixed collocation for 'on good terms with someone.' Trap 関係 ('relationship') collocates with 深い / よい関係, not naturally 関係がいい here; 調子 and 気分 mean physical/mental condition."
+    },
+    {
+      "id": "vp012",
+      "number": 12,
+      "vocab_id": "v012",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "詳しい",
+      "target_reading": "くわしい",
+      "stem": "パソコンが急に動かなくなったので、機械に<u>詳しい</u>友人に電話して見てもらった。",
+      "options": [
+        "とても忙しい",
+        "経験が少ない",
+        "教え方が厳しい",
+        "よく知っている"
+      ],
+      "answer": 3,
+      "explanation": "詳しい means 'well-informed / knowledgeable about' (よく知っている). Being busy, inexperienced, or strict does not explain asking a friend to troubleshoot a broken PC."
+    },
+    {
+      "id": "vp013",
+      "number": 13,
+      "vocab_id": "v013",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "納得",
+      "target_reading": "なっとく",
+      "stem": "修理費用が高い理由を店員に丁寧に説明してもらい、ようやく（　）して支払った。",
+      "options": [
+        "満足",
+        "心配",
+        "反対",
+        "納得"
+      ],
+      "answer": 3,
+      "explanation": "納得する means 'to understand and accept an explanation / be convinced.' Trap 満足する means 'be pleased/satisfied with quality,' which does not fit accepting why an expensive repair fee is necessary."
+    },
+    {
+      "id": "vp014",
+      "number": 14,
+      "vocab_id": "v014",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "我慢",
+      "target_reading": "がまん",
+      "stem": "試験の前日に夜遅くまで起きているのは、かなりの<u>我慢</u>が必要だ。",
+      "options": [
+        "楽しそうに笑顔を作ること",
+        "大きな声で質問すること",
+        "つらい気持ちをこらえること",
+        "急いで準備を終わらせること"
+      ],
+      "answer": 2,
+      "explanation": "我慢 means 'enduring / holding back discomfort or desire' (つらい気持ちをこらえること). The distractors describe smiling, rushing, or speaking loudly."
+    },
+    {
+      "id": "vp015",
+      "number": 15,
+      "vocab_id": "v015",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "情報",
+      "target_reading": "じょうほう",
+      "stem": "台風が来ているので、出発前に最新の電車やバスの（　）をサイトで確認した。",
+      "options": [
+        "情報",
+        "意見",
+        "知識",
+        "資料"
+      ],
+      "answer": 0,
+      "explanation": "情報 refers to timely data/updates (weather, transit status). 知識 is accumulated academic/general knowledge, 資料 is compiled reference documents, and 意見 means personal opinions."
+    },
+    {
+      "id": "vp016",
+      "number": 16,
+      "vocab_id": "v016",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "努力",
+      "target_reading": "どりょく",
+      "stem": "ピアノのコンクールで入賞するために、彼女は毎日欠かさず<u>努力</u>を続けた。",
+      "options": [
+        "先生に任せること",
+        "一生懸命がんばること",
+        "無理をしないこと",
+        "楽しく遊ぶこと"
+      ],
+      "answer": 1,
+      "explanation": "努力 means 'sustained hard effort / endeavor' (一生懸命がんばること). Playing, leaving it to a teacher, or taking it easy contradict practicing daily for a contest."
+    },
+    {
+      "id": "vp017",
+      "number": 17,
+      "vocab_id": "v017",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "苦労",
+      "target_reading": "くろう",
+      "stem": "外国で一人暮らしを始めたばかりのころは、言葉が通じず銀行の手続きにも（　）した。",
+      "options": [
+        "苦労",
+        "失敗",
+        "遠慮",
+        "努力"
+      ],
+      "answer": 0,
+      "explanation": "苦労する means 'to go through hardship / have a tough time.' Trap 努力する means making deliberate positive effort toward a goal, whereas struggling with bank forms due to language barriers is 苦労."
+    },
+    {
+      "id": "vp018",
+      "number": 18,
+      "vocab_id": "v018",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "修理",
+      "target_reading": "しゅうり",
+      "stem": "自転車のブレーキが効かなくなったので、駅前の店に持って行って<u>修理</u>を頼んだ。",
+      "options": [
+        "空気を少し入れてもらうこと",
+        "壊れた所を直してもらうこと",
+        "新しい自転車と交換すること",
+        "きれいに水で洗ってもらうこと"
+      ],
+      "answer": 1,
+      "explanation": "修理 means 'repair / mending broken parts' (壊れた所を直してもらうこと). Exchanging, washing, or pumping air do not address broken brakes."
+    },
+    {
+      "id": "vp019",
+      "number": 19,
+      "vocab_id": "v019",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "集合",
+      "target_reading": "しゅうごう",
+      "stem": "バス旅行に参加する人は、明日の朝7時50分にホテルのロビーへ（　）してください。",
+      "options": [
+        "出席",
+        "集合",
+        "集中",
+        "参加"
+      ],
+      "answer": 1,
+      "explanation": "集合する means 'to gather / meet up at a designated spot and time' (ロビーへ集合). 集中 ('concentrate') shares the kanji 集; 参加 ('join an event') and 出席 ('attend class/meeting') do not mean assembling at a meetup point."
+    },
+    {
+      "id": "vp020",
+      "number": 20,
+      "vocab_id": "v020",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "交流",
+      "target_reading": "こうりゅう",
+      "stem": "地域の人々と留学生の<u>交流</u>を深めるために、毎年秋に料理教室を開いている。",
+      "options": [
+        "難しい文法を教えること",
+        "おいしい料理を安く売ること",
+        "お互いに親しくつきあうこと",
+        "試合で勝敗を決めること"
+      ],
+      "answer": 2,
+      "explanation": "交流 means 'mutual interaction / cultural or social exchange' (お互いに親しくつきあうこと), not one-way instruction, sales, or competition."
+    },
+    {
+      "id": "vp021",
+      "number": 21,
+      "vocab_id": "v021",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "検討",
+      "target_reading": "けんとう",
+      "stem": "新しい規則を導入するかどうか、来週の会議で全員で詳しく（　）する予定だ。",
+      "options": [
+        "経験",
+        "見学",
+        "検討",
+        "研究"
+      ],
+      "answer": 2,
+      "explanation": "検討する means 'to examine/deliberate carefully before deciding' (introducing a new rule). 見学 ('visit to observe'), 経験 ('experience'), and 研究 ('academic research') do not fit evaluating a policy proposal in a meeting."
+    },
+    {
+      "id": "vp022",
+      "number": 22,
+      "vocab_id": "v022",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "渋滞",
+      "target_reading": "じゅうたい",
+      "stem": "事故があったらしく、今朝の<u>渋滞</u>で高速バスが1時間も遅れているそうだ。",
+      "options": [
+        "工事で車線が減っていること",
+        "バスが別の道を通っていること",
+        "雨が降って道がぬれていること",
+        "車が多くて進まないこと"
+      ],
+      "answer": 3,
+      "explanation": "渋滞 means 'traffic jam / gridlock' (車が多くて進まないこと). Wet roads, roadwork, or detours are causes or separate events, not the definition of 渋滞."
+    },
+    {
+      "id": "vp023",
+      "number": 23,
+      "vocab_id": "v023",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "家具",
+      "target_reading": "かぐ",
+      "stem": "新居に引っ越したので、リビングに置くテーブルや本棚などの（　）を買いそろえた。",
+      "options": [
+        "家具",
+        "荷物",
+        "機械",
+        "道具"
+      ],
+      "answer": 0,
+      "explanation": "家具 means 'furniture' (tables, bookshelves). 道具 means tools/utensils, 機械 means machines/appliances, and 荷物 means baggage/parcels."
+    },
+    {
+      "id": "vp024",
+      "number": 24,
+      "vocab_id": "v024",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "羨ましい",
+      "target_reading": "うらやましい",
+      "stem": "夏休みに家族で沖縄へ旅行に行くという友人の話を聞いて、本当に<u>羨ましい</u>と感じた。",
+      "options": [
+        "しんぱいだ",
+        "退屈だ",
+        "いいなあ",
+        "めずらしい"
+      ],
+      "answer": 2,
+      "explanation": "羨ましい means 'envious / wishing you had the same' (いいなあ). Worry, rarity, or boredom miss the feeling of envy."
+    },
+    {
+      "id": "vp025",
+      "number": 25,
+      "vocab_id": "v025",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "文句",
+      "target_reading": "もんく",
+      "stem": "注文した料理が1時間たっても運ばれてこないので、客が店員に（　）を言っていた。",
+      "options": [
+        "お礼",
+        "挨拶",
+        "文句",
+        "冗談"
+      ],
+      "answer": 2,
+      "explanation": "文句を言う means 'to complain / grumble.' Waiters bringing food an hour late prompts complaints (文句), not jokes (冗談), greetings (挨拶), or thanks (お礼)."
+    },
+    {
+      "id": "vp026",
+      "number": 26,
+      "vocab_id": "v026",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "冗談",
+      "target_reading": "じょうだん",
+      "stem": "先輩はいつも厳しい表情をしているが、ときどき<u>冗談</u>を言って周りを笑わせる。",
+      "options": [
+        "昔あった本当につらい話",
+        "みんなを笑わせるための作り話",
+        "仕事に役立つ大切な注意",
+        "だれにも言えない秘密の約束"
+      ],
+      "answer": 1,
+      "explanation": "冗談 means 'joke / kidding' (みんなを笑わせるための作り話), contrasting with the senior's usually strict demeanor."
+    },
+    {
+      "id": "vp027",
+      "number": 27,
+      "vocab_id": "v027",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "無駄",
+      "target_reading": "むだ",
+      "stem": "食べる分だけ買うようにすれば、食べ物を捨てる（　）を減らすことができる。",
+      "options": [
+        "不足",
+        "無理",
+        "不便",
+        "無駄"
+      ],
+      "answer": 3,
+      "explanation": "無駄 means 'waste' (food/money/effort thrown away unused). 不足 ('shortage') is the opposite problem; 無理 ('impossible') and 不便 ('inconvenient') do not pair with 'reducing food thrown away.'"
+    },
+    {
+      "id": "vp028",
+      "number": 28,
+      "vocab_id": "v028",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "不安",
+      "target_reading": "ふあん",
+      "stem": "来月から新しい職場でうまくやっていけるかどうか、今はまだ少し<u>不安だ</u>。",
+      "options": [
+        "安心だ",
+        "心配だ",
+        "退屈だ",
+        "不満だ"
+      ],
+      "answer": 1,
+      "explanation": "不安だ means 'anxious / uneasy' (心配だ). Tempting trap 不満だ means 'dissatisfied / complaining' rather than worried about the future; 安心だ ('relieved') is the antonym."
+    },
+    {
+      "id": "vp029",
+      "number": 29,
+      "vocab_id": "v029",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "平気",
+      "target_reading": "へいき",
+      "stem": "私は寒さに強いので、真冬に薄着で外を歩いてもまったく（　）だ。",
+      "options": [
+        "丁寧",
+        "正直",
+        "元気",
+        "平気"
+      ],
+      "answer": 3,
+      "explanation": "平気だ means 'unbothered / totally fine despite hardship' (withstanding winter cold in light clothes). 元気 ('energetic/healthy'), 正直 ('honest'), and 丁寧 ('polite') do not convey being unfazed by cold."
+    },
+    {
+      "id": "vp030",
+      "number": 30,
+      "vocab_id": "v030",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "得意",
+      "target_reading": "とくい",
+      "stem": "姉は子どものころから人前で話すのが<u>得意</u>で、よく学校の代表に選ばれていた。",
+      "options": [
+        "上手",
+        "苦手",
+        "大好き",
+        "嫌い"
+      ],
+      "answer": 0,
+      "explanation": "得意 means 'good at / skilled at' (上手). Tempting trap 大好き means liking something, whereas being chosen as a representative implies skill (上手). 苦手 and 嫌い are antonyms."
+    },
+    {
+      "id": "vp031",
+      "number": 31,
+      "vocab_id": "v031",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "知識",
+      "target_reading": "ちしき",
+      "stem": "外国でビジネスをするには、その国の法律や文化についての正しい（　）が必要だ。",
+      "options": [
+        "知識",
+        "記憶",
+        "常識",
+        "意識"
+      ],
+      "answer": 0,
+      "explanation": "知識 means 'specialized/factual knowledge' (about laws and culture). 意識 ('awareness/consciousness') and 常識 ('common sense') share the kanji 識; 記憶 ('memory') does not mean domain knowledge."
+    },
+    {
+      "id": "vp032",
+      "number": 32,
+      "vocab_id": "v032",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "基本",
+      "target_reading": "きほん",
+      "stem": "どんな楽器でも、初めに<u>基本</u>をしっかり練習することが上達への近道になる。",
+      "options": [
+        "とても速く演奏する難しい方法",
+        "大会で勝つための特別な技",
+        "練習の後に行う片付け",
+        "土台になる一番大切なこと"
+      ],
+      "answer": 3,
+      "explanation": "基本 means 'basics / foundation' (土台になる一番大切なこと), mastered first before advanced techniques. 大会で勝つための特別な技 ('special match-winning tricks') and とても速く演奏する難しい方法 describe advanced skills, not fundamentals."
+    },
+    {
+      "id": "vp033",
+      "number": 33,
+      "vocab_id": "v033",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "夫婦",
+      "target_reading": "ふうふ",
+      "stem": "定年退職したあと、両親は（　）で協力して小さな喫茶店を始めた。",
+      "options": [
+        "友人",
+        "夫婦",
+        "兄弟",
+        "親子"
+      ],
+      "answer": 1,
+      "explanation": "夫婦 means 'married couple / husband and wife,' matching 'my parents' (両親). 兄弟 ('siblings'), 親子 ('parent and child'), and 友人 ('friends') do not fit two parents together."
+    },
+    {
+      "id": "vp034",
+      "number": 34,
+      "vocab_id": "v034",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "退院",
+      "target_reading": "たいいん",
+      "stem": "入院していた祖父の体調がよくなり、来週の火曜日に<u>退院</u>が決まった。",
+      "options": [
+        "別の大きな病院へ移ること",
+        "週に一度病院へ通うこと",
+        "病院を出て家に帰ること",
+        "病院で検査を受けること"
+      ],
+      "answer": 2,
+      "explanation": "退院 means 'being discharged from the hospital' (病院を出て家に帰ること), after recovering in health. 別の大きな病院へ移ること is 'transferring hospitals' (転院), and 週に一度病院へ通うこと is 'outpatient visits' (通院)."
+    },
+    {
+      "id": "vp035",
+      "number": 35,
+      "vocab_id": "v035",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "制服",
+      "target_reading": "せいふく",
+      "stem": "春から新しい高校に通う妹のために、きょう店へ行ってサイズを測り（　）を注文した。",
+      "options": [
+        "下着",
+        "洋服",
+        "着物",
+        "制服"
+      ],
+      "answer": 3,
+      "explanation": "制服 means 'school/work uniform' (ordered after sizing before entering a new high school). 洋服 ('Western clothes') is too broad; 下着 and 着物 do not match a school uniform."
+    },
+    {
+      "id": "vp036",
+      "number": 36,
+      "vocab_id": "v036",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "進歩",
+      "target_reading": "しんぽ",
+      "stem": "ここ数十年で、スマートフォンや医療などの技術に<u>進歩</u>が見られた。",
+      "options": [
+        "急に止まってしまうこと",
+        "複雑で壊れやすくなること",
+        "昔とまったく変わらないこと",
+        "前より進んでよくなること"
+      ],
+      "answer": 3,
+      "explanation": "進歩 means 'progress / advancement' (前より進んでよくなること). 昔とまったく変わらないこと means stagnation, and 急に止まってしまうこと is halting rather than advancing."
+    },
+    {
+      "id": "vp037",
+      "number": 37,
+      "vocab_id": "v037",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "暗記",
+      "target_reading": "あんき",
+      "stem": "来週のテストに備えて、教科書に出ている英単語をすべて（　）した。",
+      "options": [
+        "記入",
+        "記録",
+        "暗記",
+        "記念"
+      ],
+      "answer": 2,
+      "explanation": "暗記する means 'to memorize / learn by heart' (preparing vocabulary for a quiz). 記録 ('record'), 記入 ('fill out a form'), and 記念 ('commemorate') do not mean memorizing words."
+    },
+    {
+      "id": "vp038",
+      "number": 38,
+      "vocab_id": "v038",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "実物",
+      "target_reading": "じつぶつ",
+      "stem": "ネットの写真だけでは大きさがわかりにくいので、店へ行って<u>実物</u>を見てから買うことにした。",
+      "options": [
+        "一番安いもの",
+        "実際のもの",
+        "新しく出たもの",
+        "人気があるもの"
+      ],
+      "answer": 1,
+      "explanation": "実物 means 'the actual physical object / the real thing' (実際のもの), as opposed to photos online."
+    },
+    {
+      "id": "vp039",
+      "number": 39,
+      "vocab_id": "v039",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "動作",
+      "target_reading": "どうさ",
+      "stem": "古いパソコンに大きなソフトを入れたら、（　）が遅くなって画面が固まってしまった。",
+      "options": [
+        "動作",
+        "運動",
+        "行動",
+        "活動"
+      ],
+      "answer": 0,
+      "explanation": "動作 refers to the operation/movement of a machine or body (パソコンの動作が遅い). 運動 ('physical exercise'), 活動 ('club/social activity'), and 行動 ('human conduct/actions') do not describe PC software responsiveness."
+    },
+    {
+      "id": "vp040",
+      "number": 40,
+      "vocab_id": "v040",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "消極的",
+      "target_reading": "しょうきょくてき",
+      "stem": "彼は新しいことに挑戦するのに対して少し<u>消極的な</u>ところがある。",
+      "options": [
+        "周りの人に厳しく注意する",
+        "だれよりも先にやりたがる",
+        "自分から進んでやろうとしない",
+        "結果をまったく気にしない"
+      ],
+      "answer": 2,
+      "explanation": "消極的 means 'passive / hesitant / reluctant' (自分から進んでやろうとしない). だれよりも先にやりたがる describes its antonym 積極的."
+    },
+    {
+      "id": "vp041",
+      "number": 41,
+      "vocab_id": "v041",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "異常",
+      "target_reading": "いじょう",
+      "stem": "今年は5月なのに真夏のように暑い日が続いており、これまでにない（　）な天気だ。",
+      "options": [
+        "異常",
+        "通常",
+        "正常",
+        "普通"
+      ],
+      "answer": 0,
+      "explanation": "異常な means 'abnormal / unusual' (midsummer heat in May). 普通 ('ordinary'), 通常 ('usual'), and 正常 ('normal') all contradict the unprecedented heat."
+    },
+    {
+      "id": "vp042",
+      "number": 42,
+      "vocab_id": "v042",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "登場",
+      "target_reading": "とうじょう",
+      "stem": "最近、自動で部屋を掃除してくれる新しいロボットの<u>登場</u>がニュースで話題になっている。",
+      "options": [
+        "値段が急に上がること",
+        "世の中に新しく現れること",
+        "店からすっかりなくなること",
+        "工場で修理されること"
+      ],
+      "answer": 1,
+      "explanation": "登場 means 'emergence / appearance in the market or on stage' (世の中に新しく現れること). 工場で修理されること ('repaired') and 店からすっかりなくなること ('disappearing from shops') do not match a newly launched robot."
+    },
+    {
+      "id": "vp043",
+      "number": 43,
+      "vocab_id": "v043",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "重大",
+      "target_reading": "じゅうだい",
+      "stem": "ブレーキの部品をチェックせずに車を売ったことは、メーカーにとって（　）な問題になった。",
+      "options": [
+        "丁寧",
+        "巨大",
+        "親切",
+        "重大"
+      ],
+      "answer": 3,
+      "explanation": "重大な問題 means 'a serious / grave problem.' 巨大 ('physically huge') is a kanji trap sharing 大; 親切 and 丁寧 do not modify a crisis/problem."
+    },
+    {
+      "id": "vp044",
+      "number": 44,
+      "vocab_id": "v044",
+      "tier": "core",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "早退",
+      "target_reading": "そうたい",
+      "stem": "急に子どもの保育園から熱が出たと連絡があり、上司に話して午後は<u>早退した</u>。",
+      "options": [
+        "会社を一日中休んだ",
+        "夜遅くまで残って働いた",
+        "決まった時間より遅れて来た",
+        "決まった時間より早く帰った"
+      ],
+      "answer": 3,
+      "explanation": "早退した means 'left work/school earlier than scheduled' (決まった時間より早く帰った). 欠勤/欠席 is taking the whole day off; 遅刻 is arriving late; 残業 is working overtime."
+    },
+    {
+      "id": "vp045",
+      "number": 45,
+      "vocab_id": "v045",
+      "tier": "core",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "運休",
+      "target_reading": "うんきゅう",
+      "stem": "強い台風の影響で安全が確認できないため、午後の電車はすべて（　）となった。",
+      "options": [
+        "運休",
+        "休業",
+        "閉店",
+        "欠席"
+      ],
+      "answer": 0,
+      "explanation": "運休 specifically means suspension of train/bus service. 休業 ('closed for business/holiday'), 閉店 ('store closing'), and 欠席 ('absence from school/meeting') do not apply to transit schedules."
+    },
+    {
+      "id": "vp046",
+      "number": 46,
+      "vocab_id": "v046",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "当日",
+      "target_reading": "とうじつ",
+      "stem": "コンサートの（　）は朝9時に会場の入口で受付を始めるので、時間までに来てください。",
+      "options": [
+        "翌日",
+        "先日",
+        "当日",
+        "前日"
+      ],
+      "answer": 2,
+      "explanation": "当日 means 'the day of the event.' 前日 ('the day before'), 翌日 ('the day after'), and 先日 ('the other day') do not fit checking in at the venue entrance on event day."
+    },
+    {
+      "id": "vp047",
+      "number": 47,
+      "vocab_id": "v047",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "前日",
+      "target_reading": "ぜんじつ",
+      "stem": "楽しみにしている遠足の<u>前日</u>は、準備をしながらわくわくして眠れないことが多い。",
+      "options": [
+        "次の日",
+        "最初の日",
+        "前の日",
+        "最後の日"
+      ],
+      "answer": 2,
+      "explanation": "前日 means 'the day before' (前の日). Tempting trap 次の日 corresponds to 翌日 ('the next day'), and 最初の日 means 'the first day.'"
+    },
+    {
+      "id": "vp048",
+      "number": 48,
+      "vocab_id": "v048",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "翌日",
+      "target_reading": "よくじつ",
+      "stem": "文化祭は土曜日に終わり、（　）の日曜日は朝から全員で教室の片付けをする。",
+      "options": [
+        "前日",
+        "翌日",
+        "当日",
+        "昨夜"
+      ],
+      "answer": 1,
+      "explanation": "翌日 means 'the next day / following day' (Sunday following Saturday). 前日 is Friday; 当日 is Saturday; 昨夜 means last night."
+    },
+    {
+      "id": "vp049",
+      "number": 49,
+      "vocab_id": "v049",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "翌週",
+      "target_reading": "よくしゅう",
+      "stem": "雨で試合が中止になったので、<u>翌週</u>の土曜日に同じ場所で行うことになった。",
+      "options": [
+        "次の週",
+        "今週",
+        "前の週",
+        "来月"
+      ],
+      "answer": 0,
+      "explanation": "翌週 means 'the following week' (次の週). Watch the kanji 翌 ('next/following'): 前の週 is 先週/前週 ('previous week') and 来月 is 'next month.'"
+    },
+    {
+      "id": "vp050",
+      "number": 50,
+      "vocab_id": "v050",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "平日",
+      "target_reading": "へいじつ",
+      "stem": "この美術館は土日や祝日はとても混んでいるが、（　）の午前中ならゆっくり見られる。",
+      "options": [
+        "休日",
+        "祝日",
+        "平日",
+        "毎日"
+      ],
+      "answer": 2,
+      "explanation": "平日 means 'weekday (Mon–Fri),' contrasting directly with 土日や祝日 ('weekends and public holidays'). 休日 and 祝日 are also crowded; 毎日 contradicts the contrast with weekends."
+    },
+    {
+      "id": "vp051",
+      "number": 51,
+      "vocab_id": "v051",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "料金",
+      "target_reading": "りょうきん",
+      "stem": "市内に住んでいる人なら、1回300円という<u>料金</u>でこのプールを利用できる。",
+      "options": [
+        "使える時間",
+        "入れる人数",
+        "かかるお金",
+        "借りられる道具"
+      ],
+      "answer": 2,
+      "explanation": "料金 means 'fee / charge' (かかるお金), matching '300 yen per visit.' 使える時間 ('usable time') and 入れる人数 ('capacity') are different facility limits."
+    },
+    {
+      "id": "vp052",
+      "number": 52,
+      "vocab_id": "v052",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "合計",
+      "target_reading": "ごうけい",
+      "stem": "ノートが180円でペンが120円なので、二つ合わせた（　）は300円になります。",
+      "options": [
+        "残り",
+        "合計",
+        "平均",
+        "半分"
+      ],
+      "answer": 1,
+      "explanation": "合計 means 'total / sum' (180 + 120 = 300). 平均 ('average') would be 150 yen; 残り ('remainder') and 半分 ('half') do not match adding items together."
+    },
+    {
+      "id": "vp053",
+      "number": 53,
+      "vocab_id": "v053",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "会場",
+      "target_reading": "かいじょう",
+      "stem": "入学式の<u>会場</u>には、新しい制服を着た生徒とその保護者が大勢集まっていた。",
+      "options": [
+        "車をとめる所",
+        "荷物を預ける部屋",
+        "行事を行う場所",
+        "受付の人が座る机"
+      ],
+      "answer": 2,
+      "explanation": "会場 means 'event venue / hall' (行事を行う場所). 荷物を預ける部屋 ('cloakroom') and 受付の人が座る机 ('reception desk') are only small sub-areas, not the venue itself."
+    },
+    {
+      "id": "vp054",
+      "number": 54,
+      "vocab_id": "v054",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "休館",
+      "target_reading": "きゅうかん",
+      "stem": "市の博物館は毎月第1月曜日が（　）のため、建物の中に入ることができません。",
+      "options": [
+        "休業",
+        "休館",
+        "休暇",
+        "帰宅"
+      ],
+      "answer": 1,
+      "explanation": "休館 (休館日) is used specifically for public halls, libraries, and museums being closed. 休業 applies to stores/companies, 休暇 is personal vacation, and 帰宅 means returning home."
+    },
+    {
+      "id": "vp055",
+      "number": 55,
+      "vocab_id": "v055",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "持参",
+      "target_reading": "じさん",
+      "stem": "この料理教室では、エプロンとタオルの<u>持参</u>をお願いしています。",
+      "options": [
+        "持ってきていただくこと",
+        "教室から借りて帰ること",
+        "新しく買っていただくこと",
+        "事前に郵送してもらうこと"
+      ],
+      "answer": 0,
+      "explanation": "持参 means 'bringing something with you in person' (持ってきていただくこと), not buying, borrowing, or mailing."
+    },
+    {
+      "id": "vp056",
+      "number": 56,
+      "vocab_id": "v056",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "郵送",
+      "target_reading": "ゆうそう",
+      "stem": "申込書に必要事項を書いたら、84円切手を貼った封筒に入れて事務所まで（　）してください。",
+      "options": [
+        "郵送",
+        "放送",
+        "配達",
+        "持参"
+      ],
+      "answer": 0,
+      "explanation": "郵送する means 'send by postal mail,' signaled by putting it in a stamped envelope (切手を貼った封筒). 持参 ('bring in person') contradicts mailing; 配達 is courier/delivery by a service; 放送 is broadcast."
+    },
+    {
+      "id": "vp057",
+      "number": 57,
+      "vocab_id": "v057",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "説明",
+      "target_reading": "せつめい",
+      "stem": "新入社員に向けて、会社のルールや仕事の進め方についての<u>説明</u>が行われた。",
+      "options": [
+        "新しく規則を決めること",
+        "静かに聞き取ること",
+        "細かく採点すること",
+        "わかりやすく話すこと"
+      ],
+      "answer": 3,
+      "explanation": "説明 means 'explanation / briefing' (わかりやすく話すこと). 新しく規則を決めること means making rules rather than explaining existing rules and procedures."
+    },
+    {
+      "id": "vp058",
+      "number": 58,
+      "vocab_id": "v058",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "不要",
+      "target_reading": "ふよう",
+      "stem": "このイベントは予約しなくても当日そのまま参加できるので、事前の申し込みは（　）です。",
+      "options": [
+        "不便",
+        "不足",
+        "必要",
+        "不要"
+      ],
+      "answer": 3,
+      "explanation": "不要 means 'unnecessary / not required,' matching 'you can participate on the day without reserving.' 必要 is the antonym; 不足 ('shortage') and 不便 ('inconvenient') do not fit."
+    },
+    {
+      "id": "vp059",
+      "number": 59,
+      "vocab_id": "v059",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "対象",
+      "target_reading": "たいしょう",
+      "stem": "この特別割引の<u>対象</u>は、市内の小学校に通っている児童です。",
+      "options": [
+        "受けることができる人",
+        "会場を掃除する人",
+        "案内を作る係の人",
+        "料金を計算する人"
+      ],
+      "answer": 0,
+      "explanation": "対象 means 'target / eligible group' (受けることができる人). 担当する係の人 ('staff in charge') and 料金を計算する人 refer to administrators, not the eligible recipients."
+    },
+    {
+      "id": "vp060",
+      "number": 60,
+      "vocab_id": "v060",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "制限",
+      "target_reading": "せいげん",
+      "stem": "このアスレチック施設には身長の（　）があり、120センチ未満の子どもは利用できない。",
+      "options": [
+        "計画",
+        "規則",
+        "予定",
+        "制限"
+      ],
+      "answer": 3,
+      "explanation": "制限 means 'limit / restriction' (身長制限 / 年齢制限, minimum/maximum threshold). 規則 ('general rule/regulation'), 計画 ('plan'), and 予定 ('schedule') do not pair specifically with numeric cutoffs like 'under 120 cm.'"
+    },
+    {
+      "id": "vp061",
+      "number": 61,
+      "vocab_id": "v061",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "規則",
+      "target_reading": "きそく",
+      "stem": "この学校では、教室の中で携帯電話を使ってはいけないという<u>規則</u>がある。",
+      "options": [
+        "理由",
+        "決まり",
+        "習慣",
+        "予定"
+      ],
+      "answer": 1,
+      "explanation": "規則 means 'rule / regulation' (決まり). 習慣 ('habit/custom') is voluntary, not a school prohibition."
+    },
+    {
+      "id": "vp062",
+      "number": 62,
+      "vocab_id": "v062",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "資料",
+      "target_reading": "しりょう",
+      "stem": "明日の会議で配る（　）を20部コピーして、机の上に並べておいた。",
+      "options": [
+        "資料",
+        "道具",
+        "家具",
+        "荷物"
+      ],
+      "answer": 0,
+      "explanation": "資料 means 'documents / handouts / materials' (copied in 20 sets for a meeting). 道具 ('tools'), 家具 ('furniture'), and 荷物 ('luggage') cannot be photocopied."
+    },
+    {
+      "id": "vp063",
+      "number": 63,
+      "vocab_id": "v063",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "開催",
+      "target_reading": "かいさい",
+      "stem": "来月の第3日曜日に、駅前広場で国際交流祭りの<u>開催</u>が決まった。",
+      "options": [
+        "開くこと",
+        "移すこと",
+        "遅らせること",
+        "やめること"
+      ],
+      "answer": 0,
+      "explanation": "開催 means 'holding / staging an event' (開くこと). やめる ('cancel' = 中止), 遅らせる ('postpone' = 延期), and 移す ('move') are wrong."
+    },
+    {
+      "id": "vp064",
+      "number": 64,
+      "vocab_id": "v064",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "延期",
+      "target_reading": "えんき",
+      "stem": "大雨が続いて運動場が使えないため、体育祭は来週の水曜日に（　）された。",
+      "options": [
+        "開始",
+        "中止",
+        "延期",
+        "出席"
+      ],
+      "answer": 2,
+      "explanation": "延期 means 'postponing to a later date' (来週の水曜日に). 中止 means canceling altogether without rescheduling; 開始 ('start') and 出席 ('attend') clash with the field being unusable."
+    },
+    {
+      "id": "vp065",
+      "number": 65,
+      "vocab_id": "v065",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "効果",
+      "target_reading": "こうか",
+      "stem": "毎晩寝る前にストレッチを毎日続けていたところ、ようやく<u>効果</u>が出てきた。",
+      "options": [
+        "よい結果",
+        "強い痛み",
+        "悪い影響",
+        "高い熱"
+      ],
+      "answer": 0,
+      "explanation": "効果 means 'positive effect / effectiveness' (よい結果). Trap 悪い影響 means 'bad impact/side effect,' which contradicts stretching consistently."
+    },
+    {
+      "id": "vp066",
+      "number": 66,
+      "vocab_id": "v066",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "影響",
+      "target_reading": "えいきょう",
+      "stem": "長雨が続いた（　）で、今年の夏は野菜の値段が例年より高くなっている。",
+      "options": [
+        "理由",
+        "影響",
+        "効果",
+        "計画"
+      ],
+      "answer": 1,
+      "explanation": "影響 means 'influence / impact' (often unintended or negative, like rain raising vegetable prices). Trap 効果 is positive effectiveness of an intentional action; 理由 and 計画 do not fit 'due to the impact of long rain.'"
+    },
+    {
+      "id": "vp067",
+      "number": 67,
+      "vocab_id": "v067",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "工夫",
+      "target_reading": "くふう",
+      "stem": "狭いキッチンを使いやすくするために、棚を増やすなどの<u>工夫</u>をしている。",
+      "options": [
+        "他の人の道具を借りて使うこと",
+        "めんどうな作業を全部やめること",
+        "高いお金で買い直すこと",
+        "よく考えてよい方法を試すこと"
+      ],
+      "answer": 3,
+      "explanation": "工夫 means 'devising clever ways / ingenuity' (よく考えてよい方法を試すこと). 高いお金で買い直すこと ('buying anew') and 他の人の道具を借りて使うこと miss the idea of creative problem-solving."
+    },
+    {
+      "id": "vp068",
+      "number": 68,
+      "vocab_id": "v068",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "中止",
+      "target_reading": "ちゅうし",
+      "stem": "強い風で危険なため、本日の花火大会は残念ながら<u>中止</u>が決まった。",
+      "options": [
+        "行わないこと",
+        "時間を短くすること",
+        "別の日に延ばすこと",
+        "場所を変えること"
+      ],
+      "answer": 0,
+      "explanation": "中止 means 'cancellation / calling off completely' (行わないこと). 別の日に延ばすこと corresponds to 延期."
+    },
+    {
+      "id": "vp069",
+      "number": 69,
+      "vocab_id": "v069",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "意外",
+      "target_reading": "いがい",
+      "stem": "ふだんおとなしい田中さんがカラオケでとても上手に歌ったので、本当に（　）だった。",
+      "options": [
+        "当然",
+        "退屈",
+        "安心",
+        "意外"
+      ],
+      "answer": 3,
+      "explanation": "意外だ means 'unexpected / surprising' (a quiet person singing amazingly well). 当然 ('natural/expected') is the opposite; 安心 ('relief') and 退屈 ('boring') do not fit."
+    },
+    {
+      "id": "vp070",
+      "number": 70,
+      "vocab_id": "v070",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "不思議",
+      "target_reading": "ふしぎ",
+      "stem": "鍵をかけたはずなのに玄関のドアが開いていて、とても<u>不思議な</u>話だと思った。",
+      "options": [
+        "すぐ直せて簡単な",
+        "とても有名な",
+        "うれしくて安心な",
+        "理由がわからず変な"
+      ],
+      "answer": 3,
+      "explanation": "不思議 means 'mysterious / strange / inexplicable' (理由がわからず変な). うれしくて安心な ('relieved') and とても有名な ('famous') miss the puzzlement of finding a locked door open."
+    },
+    {
+      "id": "vp071",
+      "number": 71,
+      "vocab_id": "v071",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "安心",
+      "target_reading": "あんしん",
+      "stem": "財布を電車に忘れたかと思って焦ったが、コートのポケットから見つかって（　）した。",
+      "options": [
+        "感心",
+        "安心",
+        "関心",
+        "心配"
+      ],
+      "answer": 1,
+      "explanation": "安心する means 'to feel relieved' upon finding the lost wallet. Phonetic/kanji twins 感心 ('be impressed/admire') and 関心 ('have an interest in') share 心/しん; 心配 ('worry') is the opposite."
+    },
+    {
+      "id": "vp072",
+      "number": 72,
+      "vocab_id": "v072",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "感謝",
+      "target_reading": "かんしゃ",
+      "stem": "道に迷っていたときに案内してくれた人に、心から<u>感謝</u>の言葉を伝えた。",
+      "options": [
+        "ありがとうというお礼",
+        "おめでとうというお祝い",
+        "お大事にという挨拶",
+        "すみませんというおわび"
+      ],
+      "answer": 0,
+      "explanation": "感謝 means 'gratitude / thankfulness' (ありがとうというお礼), fitting someone who guided you when lost."
+    },
+    {
+      "id": "vp073",
+      "number": 73,
+      "vocab_id": "v073",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "共通",
+      "target_reading": "きょうつう",
+      "stem": "私と兄は性格がまったく違うが、旅行が好きな点だけは（　）している。",
+      "options": [
+        "共通",
+        "安心",
+        "反対",
+        "集中"
+      ],
+      "answer": 0,
+      "explanation": "共通している means 'having in common / sharing,' contrasting with 'our personalities are completely different.' 反対 ('opposing'), 集中 ('concentrating'), and 安心 ('relieved') do not express a shared trait."
+    },
+    {
+      "id": "vp074",
+      "number": 74,
+      "vocab_id": "v074",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "意見",
+      "target_reading": "いけん",
+      "stem": "会議では、経験の浅い新入社員からも遠慮なく<u>意見</u>を出してもらった。",
+      "options": [
+        "経験",
+        "質問",
+        "考え",
+        "返事"
+      ],
+      "answer": 2,
+      "explanation": "意見 means 'opinion / view' (考え). 経験 ('experience') and 質問 ('question') are distinct contributions in a meeting, not personal viewpoints."
+    },
+    {
+      "id": "vp075",
+      "number": 75,
+      "vocab_id": "v075",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "環境",
+      "target_reading": "かんきょう",
+      "stem": "プラスチックごみを減らしてリサイクルを進めることは、地球の（　）を守ることにつながる。",
+      "options": [
+        "様子",
+        "状況",
+        "場所",
+        "環境"
+      ],
+      "answer": 3,
+      "explanation": "環境 means 'environment' (地球の環境を守る). 様子 ('appearance/state'), 状況 ('circumstances'), and 場所 ('place') do not collocate with ecological conservation."
+    },
+    {
+      "id": "vp076",
+      "number": 76,
+      "vocab_id": "v076",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "自然",
+      "target_reading": "しぜん",
+      "stem": "この映画の俳優たちは、特別な工夫をしなくても<u>自然な</u>話し方をしていて見やすい。",
+      "options": [
+        "わざと大げさな",
+        "無理のない普通の",
+        "早口で聞き取りにくい",
+        "とても丁寧で硬い"
+      ],
+      "answer": 1,
+      "explanation": "自然な here means 'natural / unforced / normal' (無理のない普通の). わざと大げさな ('exaggerated') and とても丁寧で硬い ('overly stiff/formal') describe the opposite of natural acting."
+    },
+    {
+      "id": "vp077",
+      "number": 77,
+      "vocab_id": "v077",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "特別",
+      "target_reading": "とくべつ",
+      "stem": "今日は両親の結婚記念日なので、いつものファミレスではなく（　）なレストランを予約した。",
+      "options": [
+        "普通",
+        "特別",
+        "一般",
+        "適当"
+      ],
+      "answer": 1,
+      "explanation": "特別な means 'special,' contrasting directly with 'not our usual family restaurant.' 普通 ('ordinary'), 一般 ('general'), and 適当 ('casual/suitable') fail the contrast."
+    },
+    {
+      "id": "vp078",
+      "number": 78,
+      "vocab_id": "v078",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "確実",
+      "target_reading": "かくじつ",
+      "stem": "ネット上のうわさではなく、公式ホームページに出ている<u>確実な</u>情報を信じなさい。",
+      "options": [
+        "複雑で難しい",
+        "面白くて新しい",
+        "すぐ変わってしまう",
+        "間違いのない"
+      ],
+      "answer": 3,
+      "explanation": "確実な means 'certain / reliable / sure' (間違いのない), contrasted with unverified rumors. 面白くて新しい ('entertaining and new') and すぐ変わってしまう ('changeable') do not mean trustworthy."
+    },
+    {
+      "id": "vp079",
+      "number": 79,
+      "vocab_id": "v079",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "施設",
+      "target_reading": "しせつ",
+      "stem": "この地域には、高齢者が安心して運動や趣味を楽しめる公共の（　）がいくつもある。",
+      "options": [
+        "設備",
+        "道具",
+        "施設",
+        "機械"
+      ],
+      "answer": 2,
+      "explanation": "施設 means 'facility / institution' (a building/center for public use). Trap 設備 refers to built-in fixtures or equipment inside a room (like Wi-Fi or projectors), not the public center itself."
+    },
+    {
+      "id": "vp080",
+      "number": 80,
+      "vocab_id": "v080",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "企業",
+      "target_reading": "きぎょう",
+      "stem": "大学を卒業したあと、兄は自動車の部品を作る大きな<u>企業</u>に就職した。",
+      "options": [
+        "工場",
+        "学校",
+        "会社",
+        "役所"
+      ],
+      "answer": 2,
+      "explanation": "企業 means 'corporation / company / enterprise' (会社). Tempting trap 工場 means a physical manufacturing plant, whereas 就職する takes the employer company/corporation (企業 = 会社)."
+    },
+    {
+      "id": "vp081",
+      "number": 81,
+      "vocab_id": "v081",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "指導",
+      "target_reading": "しどう",
+      "stem": "経験豊富なコーチから直接（　）を受けたおかげで、水泳のタイムが急に伸びた。",
+      "options": [
+        "紹介",
+        "案内",
+        "挨拶",
+        "指導"
+      ],
+      "answer": 3,
+      "explanation": "指導を受ける means 'to receive coaching / instruction' from a coach. 案内 ('guiding around'), 紹介 ('introducing'), and 挨拶 ('greeting') do not improve swimming times."
+    },
+    {
+      "id": "vp082",
+      "number": 82,
+      "vocab_id": "v082",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "清潔",
+      "target_reading": "せいけつ",
+      "stem": "このホテルの部屋は毎日丁寧に掃除されていて、とても<u>清潔</u>に保たれている。",
+      "options": [
+        "自由",
+        "きれい",
+        "安全",
+        "静か"
+      ],
+      "answer": 1,
+      "explanation": "清潔 means 'hygienically clean' (きれい). 静か ('quiet'), 自由 ('free'), and 安全 ('safe') do not describe daily cleaning keeping a room spotless."
+    },
+    {
+      "id": "vp083",
+      "number": 83,
+      "vocab_id": "v083",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "距離",
+      "target_reading": "きょり",
+      "stem": "私の家から学校までの（　）は約2キロで、自転車に乗れば10分ほどで着く。",
+      "options": [
+        "高さ",
+        "広さ",
+        "時間",
+        "距離"
+      ],
+      "answer": 3,
+      "explanation": "距離 means 'distance' (matching 約2キロ). 時間 ('time'), 広さ ('area/width'), and 高さ ('height') do not measure 2 km between two points."
+    },
+    {
+      "id": "vp084",
+      "number": 84,
+      "vocab_id": "v084",
+      "tier": "reading",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "紹介",
+      "target_reading": "しょうかい",
+      "stem": "このガイドブックは、地方のあまり知られていない名所の<u>紹介</u>を目的に作られている。",
+      "options": [
+        "人々に知らせること",
+        "利用の規則を決めること",
+        "古い建物を直すこと",
+        "観光客の数を数えること"
+      ],
+      "answer": 0,
+      "explanation": "紹介 means 'introduction / presenting something to people' (人々に知らせること). 利用の規則を決めること ('setting rules') and 古い建物を直すこと ('restoration') are unrelated to a travel guidebook's purpose."
+    },
+    {
+      "id": "vp085",
+      "number": 85,
+      "vocab_id": "v085",
+      "tier": "reading",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "締切",
+      "target_reading": "しめきり",
+      "stem": "奨学金の応募は今週の金曜日が（　）なので、必要な書類を早めに出したほうがいい。",
+      "options": [
+        "開催",
+        "予定",
+        "締切",
+        "開始"
+      ],
+      "answer": 2,
+      "explanation": "締切 means 'deadline / closing date,' explaining why documents should be submitted early. 開始 ('start'), 開催 ('event staging'), and 予定 ('schedule') do not urge submitting before Friday closes."
+    },
+    {
+      "id": "vp086",
+      "number": 86,
+      "vocab_id": "v086",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "うっかり",
+      "target_reading": "うっかり",
+      "stem": "朝急いで家を出たので、（　）鍵をかけ忘れたまま会社へ行ってしまった。",
+      "options": [
+        "うっかり",
+        "ぴったり",
+        "ぐっすり",
+        "しっかり"
+      ],
+      "answer": 0,
+      "explanation": "うっかり means 'carelessly / inadvertently' (forgetting to lock up while rushing). しっかり ('carefully/firmly'), ぴったり ('exact fit'), and ぐっすり ('sleeping soundly') do not pair with forgetting accidentally."
+    },
+    {
+      "id": "vp087",
+      "number": 87,
+      "vocab_id": "v087",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "ぴったり",
+      "target_reading": "ぴったり",
+      "stem": "インターネットで買った靴だったが、はいてみたら私の足にサイズが<u>ぴったりだ</u>。",
+      "options": [
+        "少し大きい",
+        "かなり重い",
+        "とても高価だ",
+        "ちょうどいい"
+      ],
+      "answer": 3,
+      "explanation": "ぴったりだ means 'an exact / spot-on fit' (ちょうどいい). 少し大きい ('a bit large') contradicts fitting one's foot perfectly."
+    },
+    {
+      "id": "vp088",
+      "number": 88,
+      "vocab_id": "v088",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "そっと",
+      "target_reading": "そっと",
+      "stem": "赤ちゃんがようやく寝たので、起こさないように（　）部屋を出た。",
+      "options": [
+        "ずっと",
+        "きっと",
+        "そっと",
+        "もっと"
+      ],
+      "answer": 2,
+      "explanation": "そっと means 'quietly / gently / softly' (slipping out without waking the baby). ずっと ('continuously/far more'), もっと ('more'), and きっと ('surely') share the 〜っと pattern but fail on meaning."
+    },
+    {
+      "id": "vp089",
+      "number": 89,
+      "vocab_id": "v089",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "どきどき",
+      "target_reading": "どきどき",
+      "stem": "大勢の人の前でスピーチをする直前は、いつも緊張して胸が（　）する。",
+      "options": [
+        "ぺこぺこ",
+        "どきどき",
+        "ぐっすり",
+        "うろうろ"
+      ],
+      "answer": 1,
+      "explanation": "どきどきする expresses a pounding heartbeat from nervousness or excitement. ぐっすり is sleeping deeply, ぺこぺこ is being starving hungry, and うろうろ is wandering around."
+    },
+    {
+      "id": "vp090",
+      "number": 90,
+      "vocab_id": "v090",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "ぐっすり",
+      "target_reading": "ぐっすり",
+      "stem": "昨日は山登りで疲れていたので、夜は朝まで一度も起きずに<u>ぐっすり</u>眠った。",
+      "options": [
+        "夢ばかり見て",
+        "浅くて何度も",
+        "とても深く",
+        "少ししか"
+      ],
+      "answer": 2,
+      "explanation": "ぐっすり眠る means 'sleep soundly / deeply' (とても深く). 浅くて何度も ('shallowly and waking repeatedly') and 少ししか ('hardly/only a little') contradict sleeping straight through until morning."
+    },
+    {
+      "id": "vp091",
+      "number": 91,
+      "vocab_id": "v091",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "うろうろ",
+      "target_reading": "うろうろ",
+      "stem": "約束の店が見つからなくて、駅の周りを15分も（　）歩き回ってしまった。",
+      "options": [
+        "うろうろ",
+        "にこにこ",
+        "ずきずき",
+        "ぺこぺこ"
+      ],
+      "answer": 0,
+      "explanation": "うろうろする means 'wandering aimlessly / loitering around lost.' にこにこ ('smiling'), ずきずき ('throbbing pain'), and ぺこぺこ ('starving') do not describe walking in circles looking for a shop."
+    },
+    {
+      "id": "vp092",
+      "number": 92,
+      "vocab_id": "v092",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "にこにこ",
+      "target_reading": "にこにこ",
+      "stem": "そのパン屋の店員さんはいつも<u>にこにこしながら</u>「おはようございます」と言ってくれる。",
+      "options": [
+        "怒った顔をしながら",
+        "忙しそうに走りながら",
+        "眠そうに目をこすりながら",
+        "うれしそうに笑いながら"
+      ],
+      "answer": 3,
+      "explanation": "にこにこしながら means 'while smiling warmly' (うれしそうに笑いながら). 眠そうに目をこすりながら ('rubbing sleepy eyes') and 忙しそうに走りながら do not express friendly greeting smiles."
+    },
+    {
+      "id": "vp093",
+      "number": 93,
+      "vocab_id": "v093",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "ずきずき",
+      "target_reading": "ずきずき",
+      "stem": "虫歯が悪化したのか、昨夜から右の奥歯が（　）痛んで夜も眠れない。",
+      "options": [
+        "ずきずき",
+        "どきどき",
+        "ぐっすり",
+        "うろうろ"
+      ],
+      "answer": 0,
+      "explanation": "ずきずきする describes a throbbing pain (toothache/headache). どきどき is a racing heart, うろうろ is wandering, and ぐっすり is deep sleep."
+    },
+    {
+      "id": "vp094",
+      "number": 94,
+      "vocab_id": "v094",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "ぺこぺこ",
+      "target_reading": "ぺこぺこ",
+      "stem": "朝から何も食べずにアルバイトを続けたので、夕方になっておなかが（　）だ。",
+      "options": [
+        "にこにこ",
+        "ぺこぺこ",
+        "ばらばら",
+        "どきどき"
+      ],
+      "answer": 1,
+      "explanation": "おなかがぺこぺこだ means 'starving / extremely hungry.' ばらばら ('scattered'), にこにこ ('smiling'), and どきどき ('heart pounding') do not describe hunger."
+    },
+    {
+      "id": "vp095",
+      "number": 95,
+      "vocab_id": "v095",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "早速",
+      "target_reading": "さっそく",
+      "stem": "友人から便利な料理アプリを教えてもらったので、その日の夜<u>早速</u>使ってみた。",
+      "options": [
+        "ようやく",
+        "すぐに",
+        "一応",
+        "たまに"
+      ],
+      "answer": 1,
+      "explanation": "早速 means 'at once / right away' (すぐに). ようやく ('at last after a long wait'), たまに ('occasionally'), and 一応 ('tentatively') differ in timing and intent."
+    },
+    {
+      "id": "vp096",
+      "number": 96,
+      "vocab_id": "v096",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "ようやく",
+      "target_reading": "ようやく",
+      "stem": "半年前に申し込んでずっと待っていた人気店の予約が、（　）取れて本当にうれしい。",
+      "options": [
+        "ようやく",
+        "早速",
+        "さっき",
+        "うっかり"
+      ],
+      "answer": 0,
+      "explanation": "ようやく means 'finally / at last' after a long wait or effort (waiting six months). 早速 ('right away') contradicts waiting half a year; うっかり ('carelessly') and さっき ('a moment ago') fail to convey hard-won culmination."
+    },
+    {
+      "id": "vp097",
+      "number": 97,
+      "vocab_id": "v097",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "一応",
+      "target_reading": "いちおう",
+      "stem": "天気予報では雨が降らないと言っていたが、念のため（　）折りたたみ傘を持っていこう。",
+      "options": [
+        "ずいぶん",
+        "一応",
+        "案外",
+        "ようやく"
+      ],
+      "answer": 1,
+      "explanation": "一応 means 'just in case / tentatively / as a precaution,' matching 念のため ('to be on the safe side'). 案外 ('unexpectedly'), ずいぶん ('considerably'), and ようやく ('finally') do not express precaution."
+    },
+    {
+      "id": "vp098",
+      "number": 98,
+      "vocab_id": "v098",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "案外",
+      "target_reading": "あんがい",
+      "stem": "とても難しそうなテストだと思ったが、受けてみたら<u>案外</u>簡単に解けた。",
+      "options": [
+        "必ず",
+        "ほとんど",
+        "思ったより",
+        "ますます"
+      ],
+      "answer": 2,
+      "explanation": "案外 means 'unexpectedly / more (or easier) than expected' (思ったより). 必ず ('certainly') and ほとんど ('almost') miss the contrast with prior expectations."
+    },
+    {
+      "id": "vp099",
+      "number": 99,
+      "vocab_id": "v099",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "なるべく",
+      "target_reading": "なるべく",
+      "stem": "明日の朝は道路が混みそうなので、（　）早い時間に出発するようにしましょう。",
+      "options": [
+        "さっき",
+        "すでに",
+        "なるべく",
+        "ようやく"
+      ],
+      "answer": 2,
+      "explanation": "なるべく means 'as [early/much] as possible.' さっき ('a moment ago') and すでに ('already') refer to past time and clash with 明日; ようやく ('at last') clashes with a future plan."
+    },
+    {
+      "id": "vp100",
+      "number": 100,
+      "vocab_id": "v100",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "ずいぶん",
+      "target_reading": "ずいぶん",
+      "stem": "10月に入って冷たい風が吹くようになり、朝晩は<u>ずいぶん</u>涼しくなってきた。",
+      "options": [
+        "たった",
+        "かなり",
+        "少しも",
+        "あまり"
+      ],
+      "answer": 1,
+      "explanation": "ずいぶん means 'quite / considerably' (かなり). 少しも and あまり require negative verb endings, and たった modifies small numbers ('only')."
+    },
+    {
+      "id": "vp101",
+      "number": 101,
+      "vocab_id": "v101",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "さっき",
+      "target_reading": "さっき",
+      "stem": "「山下さんはどこですか。」「<u>さっき</u>会議室へ入っていくのを見ましたよ。」",
+      "options": [
+        "これから",
+        "毎日",
+        "まもなく",
+        "少し前に"
+      ],
+      "answer": 3,
+      "explanation": "さっき means 'a moment ago / just a little while ago' (少し前に), fitting past 見ましたよ. まもなく and これから refer to the immediate future."
+    },
+    {
+      "id": "vp102",
+      "number": 102,
+      "vocab_id": "v102",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "仕方ない",
+      "target_reading": "しかたない",
+      "stem": "大雪で電車が全部止まってしまったのだから、遅刻しても<u>仕方ない</u>。",
+      "options": [
+        "どうしようもない",
+        "羨ましい",
+        "もったいない",
+        "めんどうくさい"
+      ],
+      "answer": 0,
+      "explanation": "仕方ない means 'unavoidable / it can't be helped' (どうしようもない). もったいない ('wasteful'), めんどうくさい ('bothersome'), and 羨ましい ('envious') have completely different meanings."
+    },
+    {
+      "id": "vp103",
+      "number": 103,
+      "vocab_id": "v103",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "もったいない",
+      "target_reading": "もったいない",
+      "stem": "まだ十分に着られるきれいな服を一度も着ないまま捨てるのは、本当に（　）と思う。",
+      "options": [
+        "危ない",
+        "懐かしい",
+        "もったいない",
+        "仕方ない"
+      ],
+      "answer": 2,
+      "explanation": "もったいない means 'wasteful / too good to throw away.' 仕方ない ('it can't be helped') does not criticize throwing away perfectly wearable clothes."
+    },
+    {
+      "id": "vp104",
+      "number": 104,
+      "vocab_id": "v104",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "めんどうくさい",
+      "target_reading": "めんどうくさい",
+      "stem": "一人分だけ料理を作って後片付けをするのは、疲れているときは<u>めんどうくさい</u>。",
+      "options": [
+        "もったいなくてできない",
+        "手間がかかっていやだ",
+        "体が冷えてつらい",
+        "とても楽しくて好きだ"
+      ],
+      "answer": 1,
+      "explanation": "めんどうくさい means 'bothersome / a hassle' (手間がかかっていやだ). もったいなくてできない means 'too wasteful to do' rather than tedious effort."
+    },
+    {
+      "id": "vp105",
+      "number": 105,
+      "vocab_id": "v105",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "懐かしい",
+      "target_reading": "なつかしい",
+      "stem": "実家の押し入れから小学生のころのノートが見つかり、とても（　）気持ちになった。",
+      "options": [
+        "悔しい",
+        "懐かしい",
+        "寂しい",
+        "羨ましい"
+      ],
+      "answer": 1,
+      "explanation": "懐かしい means 'nostalgic / bringing back fond old memories.' Finding one's old elementary school notebook evokes nostalgia, not frustration (悔しい) or envy (羨ましい)."
+    },
+    {
+      "id": "vp106",
+      "number": 106,
+      "vocab_id": "v106",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "取り出す",
+      "target_reading": "とりだす",
+      "stem": "電車の改札を通る前に、かばんの中から急いで切符を<u>取り出す</u>ことにした。",
+      "options": [
+        "中に入れる",
+        "店に預ける",
+        "机に並べる",
+        "外に出す"
+      ],
+      "answer": 3,
+      "explanation": "取り出す means 'to take out / pull out' (外に出す). 中に入れる ('put inside') is the exact opposite, and 机に並べる ('line up on a desk') adds an unstated action."
+    },
+    {
+      "id": "vp107",
+      "number": 107,
+      "vocab_id": "v107",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "取り付ける",
+      "target_reading": "とりつける",
+      "stem": "夏が来る前に、これまでエアコンがなかった勉強部屋に新しいエアコンを（　）つもりだ。",
+      "options": [
+        "取り消す",
+        "取り付ける",
+        "取り出す",
+        "取り入れる"
+      ],
+      "answer": 1,
+      "explanation": "取り付ける means 'to install / mount' an appliance or fixture. 取り出す ('take out'), 取り消す ('cancel'), and 取り入れる ('adopt/bring in') share the 取り〜 prefix but fail on meaning."
+    },
+    {
+      "id": "vp108",
+      "number": 108,
+      "vocab_id": "v108",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "思いつく",
+      "target_reading": "おもいつく",
+      "stem": "みんなで1時間ほど話し合って、ようやく問題を解決するいい方法を<u>思いつく</u>ことができた。",
+      "options": [
+        "忘れる",
+        "考えだす",
+        "断る",
+        "あきらめる"
+      ],
+      "answer": 1,
+      "explanation": "思いつく means 'to come up with an idea/method' (考えだす). 忘れる ('forget') and あきらめる ('give up') describe losing or abandoning ideas, not inventing one."
+    },
+    {
+      "id": "vp109",
+      "number": 109,
+      "vocab_id": "v109",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "話しかける",
+      "target_reading": "はなしかける",
+      "stem": "駅で地図を見て困っている観光客がいたら、自分から優しく（　）ようにしている。",
+      "options": [
+        "見かける",
+        "出かける",
+        "話しかける",
+        "話し合う"
+      ],
+      "answer": 2,
+      "explanation": "話しかける means 'to initiate speaking / address someone' (e.g., offering help to a lost tourist). 話し合う means having a mutual discussion, and 見かける means merely spotting someone from afar."
+    },
+    {
+      "id": "vp110",
+      "number": 110,
+      "vocab_id": "v110",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "落ち着く",
+      "target_reading": "おちつく",
+      "stem": "試験の前は緊張していたが、深呼吸をしたら気持ちが<u>落ち着く</u>のがわかった。",
+      "options": [
+        "とても悔しくなる",
+        "穏やかになる",
+        "急にドキドキする",
+        "だんだん不安になる"
+      ],
+      "answer": 1,
+      "explanation": "落ち着く means 'to calm down / settle down' (穏やかになる), the opposite of heart pounding or anxiety."
+    },
+    {
+      "id": "vp111",
+      "number": 111,
+      "vocab_id": "v111",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "慌てる",
+      "target_reading": "あわてる",
+      "stem": "電車の出発時刻までまだ20分以上あるので、そんなに（　）必要はありませんよ。",
+      "options": [
+        "落ち着く",
+        "迷う",
+        "疑う",
+        "慌てる"
+      ],
+      "answer": 3,
+      "explanation": "慌てる means 'to panic / rush in a fluster.' With over 20 minutes to spare, there is no need to panic (慌てる). 落ち着く ('calm down') is the opposite."
+    },
+    {
+      "id": "vp112",
+      "number": 112,
+      "vocab_id": "v112",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "迷う",
+      "target_reading": "まよう",
+      "stem": "どの色のシャツを買うか、店の前で30分も<u>迷う</u>ほどどれもすてきだった。",
+      "options": [
+        "決められないで悩む",
+        "すぐ別の店へ移る",
+        "店員に文句を言う",
+        "急いでレジへ運ぶ"
+      ],
+      "answer": 0,
+      "explanation": "迷う here means 'to hesitate / be unable to decide between choices' (決められないで悩む). すぐ別の店へ移る ('move to another shop') and 店員に文句を言う do not match being charmed by all the shirts."
+    },
+    {
+      "id": "vp113",
+      "number": 113,
+      "vocab_id": "v113",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "疑う",
+      "target_reading": "うたがう",
+      "stem": "確かな証拠もないのに、長く付き合ってきた友達を（　）のはよくない。",
+      "options": [
+        "信じる",
+        "助ける",
+        "守る",
+        "疑う"
+      ],
+      "answer": 3,
+      "explanation": "疑う means 'to doubt / suspect.' Suspecting a longtime friend without solid evidence fits 疑う, whereas 信じる ('trust'), 助ける ('help'), and 守る ('protect') reverse the moral point."
+    },
+    {
+      "id": "vp114",
+      "number": 114,
+      "vocab_id": "v114",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "怒鳴る",
+      "target_reading": "どなる",
+      "stem": "同じミスを繰り返した部下に対して、上司が大きな声で<u>怒鳴る</u>のが聞こえた。",
+      "options": [
+        "静かに優しく注意する",
+        "楽しそうに冗談を言う",
+        "怒って大声で叫ぶ",
+        "小声で理由を尋ねる"
+      ],
+      "answer": 2,
+      "explanation": "怒鳴る means 'to yell / shout angrily' (怒って大声で叫ぶ). 静かに優しく注意する ('scold gently and quietly') and 小声で理由を尋ねる contradict shouting loudly in anger."
+    },
+    {
+      "id": "vp115",
+      "number": 115,
+      "vocab_id": "v115",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "売り切れる",
+      "target_reading": "うりきれる",
+      "stem": "駅前の人気ベーカリーの食パンは、お昼の12時半までにはいつも（　）ことが多い。",
+      "options": [
+        "取り出せる",
+        "片付く",
+        "売り切れる",
+        "売れ残る"
+      ],
+      "answer": 2,
+      "explanation": "売り切れる means 'to sell out completely.' 売れ残る ('remain unsold') is the exact opposite for a popular bakery."
+    },
+    {
+      "id": "vp116",
+      "number": 116,
+      "vocab_id": "v116",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "付き合う",
+      "target_reading": "つきあう",
+      "stem": "姉に「日曜日の午後、プレゼント選びに<u>付き合う</u>ことはできる？」と頼まれた。",
+      "options": [
+        "先に行って待つ",
+        "一緒に行く",
+        "代わりに行く",
+        "一人で帰る"
+      ],
+      "answer": 1,
+      "explanation": "付き合う here means 'to accompany / go along with someone' (一緒に行く), not going in their place (代わりに行く)."
+    },
+    {
+      "id": "vp117",
+      "number": 117,
+      "vocab_id": "v117",
+      "tier": "expr",
+      "format": "context",
+      "format_jp": "文脈規定",
+      "q_type": "文脈規定 · Context Fit",
+      "target_word": "追い越す",
+      "target_reading": "おいこす",
+      "stem": "見通しの悪いカーブで前の車を無理に（　）のは、大変危険なのでやめましょう。",
+      "options": [
+        "引き返す",
+        "追いつく",
+        "見送る",
+        "追い越す"
+      ],
+      "answer": 3,
+      "explanation": "追い越す means 'to overtake / pass' a vehicle ahead (taking を: 前の車を追い越す). Trap 追いつく ('catch up to') takes the particle に, not を; 見送る ('see off') and 引き返す ('turn back') differ in meaning."
+    },
+    {
+      "id": "vp118",
+      "number": 118,
+      "vocab_id": "v118",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "キャンセル",
+      "target_reading": "キャンセル",
+      "stem": "急に仕事の予定が入ってしまったので、予約していたホテルを<u>キャンセルする</u>ことにした。",
+      "options": [
+        "確認する",
+        "変更する",
+        "取り消す",
+        "延長する"
+      ],
+      "answer": 2,
+      "explanation": "キャンセルする means 'to cancel' (取り消す). Tempting trap 変更する means changing the date/room rather than canceling altogether; 延長する means extending the stay."
+    },
+    {
+      "id": "vp119",
+      "number": 119,
+      "vocab_id": "v119",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "スケジュール",
+      "target_reading": "スケジュール",
+      "stem": "旅行会社から届いたメールで、3日間の詳しい<u>スケジュール</u>を確認した。",
+      "options": [
+        "天気",
+        "荷物",
+        "予定",
+        "料金"
+      ],
+      "answer": 2,
+      "explanation": "スケジュール means 'schedule / itinerary' (予定). 料金 ('fee'), 荷物 ('luggage'), and 天気 ('weather') are different travel details."
+    },
+    {
+      "id": "vp120",
+      "number": 120,
+      "vocab_id": "v120",
+      "tier": "expr",
+      "format": "synonym",
+      "format_jp": "言い換え類義",
+      "q_type": "言い換え類義 · Closest Meaning",
+      "target_word": "アナウンス",
+      "target_reading": "アナウンス",
+      "stem": "駅のホームで電車を待っていたら、「まもなく電車が到着します」という<u>アナウンス</u>が聞こえた。",
+      "options": [
+        "放送でのお知らせ",
+        "壁に貼られたポスター",
+        "改札の機械の音",
+        "車掌が鳴らす笛"
+      ],
+      "answer": 0,
+      "explanation": "アナウンス means 'public spoken announcement over a PA system' (放送でのお知らせ). 壁に貼られたポスター is a visual poster rather than an audio announcement."
+    }
+  ]
+}
