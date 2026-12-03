@@ -1,12 +1,25 @@
 {% extends "base.html" %}
 {% block title %}5-Day JLPT N3 Cram — 直前対策{% endblock %}
 {% block head %}
+<script>
+/* Furigana preference bootstrap. Runs before cram.css paints so saved OFF
+   state applies immediately with zero flash. Default is ON. */
+(function () {
+    var KEY = 'n3cram-furigana:v1';
+    var state = 'on';
+    try {
+        var v = localStorage.getItem(KEY);
+        if (v === 'off' || v === 'false' || v === '0') state = 'off';
+    } catch (e) {}
+    document.documentElement.setAttribute('data-furigana', state);
+})();
+</script>
 <link rel="stylesheet" href="{{ base }}static/cram.css">
 {% endblock %}
 {% block content %}
 <section class="chapter-header cram-head">
     <a class="back-link" href="{{ base }}{{ lang }}/">← {{ T.nav_home }}</a>
-    <h1>{{ cram.meta.title }} <span class="jp">直前対策</span></h1>
+    <h1>{{ cram.meta.title }} <span class="jp">{{ "直前対策" | ruby }}</span></h1>
     <p class="muted">{{ cram.meta.subtitle }}</p>
     <p class="cram-crosslinks">
         <a href="{{ base }}practice.html">Dec 2025 Vocab Practice →</a>
@@ -22,8 +35,14 @@
         <button type="button" class="cram-tab" data-section="vocab" aria-pressed="false">3. Vocab ({{ cram_counts.vocab }})</button>
         <button type="button" class="cram-tab" data-section="reading" aria-pressed="false">4. Reading ({{ cram_counts.passages }})</button>
     </div>
-    <div class="cram-live-pill" id="cram-top-score">
-        Reading: <strong data-reading-correct>0</strong> / <span data-reading-total>{{ cram_counts.questions }}</span>
+    <div class="cram-subnav-right">
+        <button type="button" class="cram-furigana-toggle is-active" id="furigana-toggle" aria-pressed="true" title="Toggle furigana readings on/off">
+            <span class="ft-label">ふりがな</span>
+            <span class="ft-state" data-furigana-state>ON</span>
+        </button>
+        <div class="cram-live-pill" id="cram-top-score">
+            Reading: <strong data-reading-correct>0</strong> / <span data-reading-total>{{ cram_counts.questions }}</span>
+        </div>
     </div>
 </nav>
 
@@ -62,10 +81,10 @@
                     <tbody>
                         {% for tb in cram.tactics.time_blocks %}
                         <tr>
-                            <td><strong>{{ tb.period }}</strong></td>
-                            <td>{{ tb.minutes }}</td>
-                            <td>{{ tb.order }}</td>
-                            <td>{{ tb.target }}</td>
+                            <td><strong>{{ tb.period | ruby }}</strong></td>
+                            <td>{{ tb.minutes | ruby }}</td>
+                            <td>{{ tb.order | ruby }}</td>
+                            <td>{{ tb.target | ruby }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -81,8 +100,8 @@
                 <li class="attack-item">
                     <span class="attack-window">{{ st.window }}</span>
                     <div class="attack-body">
-                        <div class="attack-task">{{ st.task }}</div>
-                        <p class="attack-tip">{{ st.tip }}</p>
+                        <div class="attack-task">{{ st.task | ruby }}</div>
+                        <p class="attack-tip">{{ st.tip | ruby }}</p>
                     </div>
                 </li>
                 {% endfor %}
@@ -93,7 +112,7 @@
             <h3>High-ROI Guessing &amp; Trap Elimination Rules</h3>
             <ul class="guess-list">
                 {% for g in cram.tactics.guessing_rules %}
-                <li>{{ g }}</li>
+                <li>{{ g | ruby }}</li>
                 {% endfor %}
             </ul>
         </div>
@@ -105,7 +124,7 @@
                 <article class="day-plan-card">
                     <div class="dp-day">{{ d.day }}</div>
                     <div class="dp-focus">{{ d.focus }}</div>
-                    <p class="dp-tasks">{{ d.tasks }}</p>
+                    <p class="dp-tasks">{{ d.tasks | ruby }}</p>
                 </article>
                 {% endfor %}
             </div>
@@ -115,7 +134,7 @@
     <!-- ==================== SECTION 2: GRAMMAR CRAM ==================== -->
     <section class="cram-section" id="sec-grammar" data-section-panel="grammar">
         <div class="cram-sec-head">
-            <span class="cram-sec-eyebrow">Section 2 · 文法直前まとめ (Ranked Across 10 Sessions, 2021–2025)</span>
+            <span class="cram-sec-eyebrow">Section 2 · {{ "文法直前まとめ" | ruby }} (Ranked Across 10 Sessions, 2021–2025)</span>
             <h2>Top {{ cram_counts.grammar }} Recurring Grammar Patterns</h2>
             <p class="muted">The kanji site teaches 0% grammar. Mastering these 50 patterns covers the core of the 22 Grammar questions and unlocks Reading comprehension.</p>
         </div>
@@ -142,16 +161,16 @@
                     <span class="gc-fam">{{ g.family_label }}</span>
                     <span class="gc-freq">{{ g.frequency }}</span>
                 </div>
-                <h3 class="gc-pattern">{{ g.pattern }}</h3>
-                <div class="gc-form">{{ g.formation }}</div>
+                <h3 class="gc-pattern">{{ g.pattern | ruby }}</h3>
+                <div class="gc-form">{{ g.formation | ruby }}</div>
                 <div class="gc-reveal">
-                    <p class="gc-meaning">{{ g.meaning }}</p>
+                    <p class="gc-meaning">{{ g.meaning | ruby }}</p>
                     <div class="gc-example">
-                        <p class="gc-ex-jp">{{ g.example_jp }}</p>
+                        <p class="gc-ex-jp">{{ g.example_jp | ruby }}</p>
                         <p class="gc-ex-en">{{ g.example_en }}</p>
                     </div>
                     {% if g.trap %}
-                    <p class="gc-trap"><strong>Exam cue:</strong> {{ g.trap }}</p>
+                    <p class="gc-trap"><strong>Exam cue:</strong> {{ g.trap | ruby }}</p>
                     {% endif %}
                 </div>
                 <div class="gc-peek-hint" aria-hidden="true">Tap card to reveal</div>
@@ -163,7 +182,7 @@
     <!-- ==================== SECTION 3: VOCAB CRAM ==================== -->
     <section class="cram-section" id="sec-vocab" data-section-panel="vocab">
         <div class="cram-sec-head">
-            <span class="cram-sec-eyebrow">Section 3 · 未習得重要語彙 (0% Overlap With Taught 1,039-Word Pool)</span>
+            <span class="cram-sec-eyebrow">Section 3 · {{ "未習得重要語彙" | ruby }} (0% Overlap With Taught 1,039-Word Pool)</span>
             <h2>{{ cram_counts.vocab }} Highest-Value Untaught Words</h2>
             <p class="muted">Prioritized from 8 past papers (279 tested targets) + 6 reading corpora: repeat targets first, then Reading/Notice operational words, then high-frequency N3 adverbs, compound verbs, and katakana.</p>
         </div>
@@ -195,8 +214,8 @@
                     <span class="vc-word">{{ v.word }}</span>
                     <span class="vc-reading">{{ v.reading }}</span>
                 </div>
-                <p class="vc-meaning" data-vc-toggle>{{ v.meaning }}</p>
-                <p class="vc-cue">{{ v.cue }}</p>
+                <p class="vc-meaning" data-vc-toggle>{{ v.meaning | ruby }}</p>
+                <p class="vc-cue">{{ v.cue | ruby }}</p>
                 <div class="vc-tag">{{ v.tag }}</div>
             </article>
             {% endfor %}
@@ -206,7 +225,7 @@
     <!-- ==================== SECTION 4: READING PRACTICE ==================== -->
     <section class="cram-section" id="sec-reading" data-section-panel="reading">
         <div class="cram-sec-head">
-            <span class="cram-sec-eyebrow">Section 4 · オリジナル読解練習 (Fresh N3-Format Passages · Instant Feedback)</span>
+            <span class="cram-sec-eyebrow">Section 4 · {{ "オリジナル読解練習" | ruby }} (Fresh N3-Format Passages · Instant Feedback)</span>
             <h2>Reading Practice ({{ cram_counts.passages }} Passages · {{ cram_counts.questions }} Questions)</h2>
             <p class="muted">Modelled on all 2021–2025 N3 passage formats (4 Short, 2 Medium, 1 Long, 2 Info-Search, 1 Essay Cloze). Tap any option for instant grading and an English explanation.</p>
         </div>
@@ -233,23 +252,23 @@
             <article class="reading-card" data-rtype="{{ p.type }}" data-pid="{{ p.id }}">
                 <header class="rc-header">
                     <div class="rc-meta">
-                        <span class="rc-badge rc-badge-{{ p.type }}">{{ p.type_jp }}</span>
-                        <span class="rc-subtype">{{ p.subtype }}</span>
+                        <span class="rc-badge rc-badge-{{ p.type }}">{{ p.type_jp | ruby }}</span>
+                        <span class="rc-subtype">{{ p.subtype | ruby }}</span>
                     </div>
                     <div class="rc-head-right">
                         <span class="rc-score" data-pscore="{{ p.id }}">0 / {{ p.questions | length }}</span>
                         <button type="button" class="btn small ghost rc-reset-btn" data-reset-pid="{{ p.id }}">Reset</button>
                     </div>
                 </header>
-                <h3 class="rc-title">{{ p.title }}</h3>
+                <h3 class="rc-title">{{ p.title | ruby }}</h3>
 
                 <div class="cram-passage-box {% if p.type == 'info' %}is-notice{% endif %}">
                     {% if p.intro %}
-                    <p class="cp-intro">{{ p.intro }}</p>
+                    <p class="cp-intro">{{ p.intro | ruby }}</p>
                     {% endif %}
                     <div class="cp-body">
                         {% for para in p.paragraphs %}
-                        <p>{{ para | safe }}</p>
+                        <p>{{ para | ruby_u }}</p>
                         {% endfor %}
                     </div>
                     {% if p.table %}
@@ -258,7 +277,7 @@
                             <thead>
                                 <tr>
                                     {% for h in p.table.headers %}
-                                    <th>{{ h }}</th>
+                                    <th>{{ h | ruby }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -266,7 +285,7 @@
                                 {% for row in p.table.rows %}
                                 <tr>
                                     {% for cell in row %}
-                                    <td>{{ cell }}</td>
+                                    <td>{{ cell | ruby }}</td>
                                     {% endfor %}
                                 </tr>
                                 {% endfor %}
@@ -277,7 +296,7 @@
                     {% if p.footnotes %}
                     <div class="cp-footnotes">
                         {% for fn in p.footnotes %}
-                        <p>{{ fn }}</p>
+                        <p>{{ fn | ruby }}</p>
                         {% endfor %}
                     </div>
                     {% endif %}
@@ -290,18 +309,18 @@
                             <span class="cq-num">Q{{ q.number }}</span>
                             <span class="cq-type">{{ q.q_type }}</span>
                         </div>
-                        <p class="cq-stem">{{ q.stem | safe }}</p>
+                        <p class="cq-stem">{{ q.stem | ruby_u }}</p>
                         <div class="cram-opts" role="group" aria-label="Question {{ q.number }} options">
                             {% for opt in q.options %}
                             <button type="button" class="cram-opt" data-opt="{{ loop.index0 }}">
                                 <span class="opt-no">{{ loop.index }}</span>
-                                <span class="opt-text">{{ opt }}</span>
+                                <span class="opt-text">{{ opt | ruby }}</span>
                             </button>
                             {% endfor %}
                         </div>
                         <div class="cram-explain" hidden>
                             <div class="ce-verdict" data-verdict></div>
-                            <p class="ce-text">{{ q.explanation }}</p>
+                            <p class="ce-text">{{ q.explanation | ruby }}</p>
                         </div>
                     </div>
                     {% endfor %}

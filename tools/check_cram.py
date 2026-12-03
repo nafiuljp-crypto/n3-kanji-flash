@@ -11,13 +11,25 @@ Verifies:
 
 import html as html_lib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE_DIR / "data" / "cram_content.json"
+FURIGANA_FILE = BASE_DIR / "data" / "cram_furigana.json"
 DIST = BASE_DIR / "dist"
+
+RUBY_TAG_RE = re.compile(r"<rt>.*?</rt>|<rp>.*?</rp>|</?ruby>", re.DOTALL)
+RUBY_SRC_RE = re.compile(r"\{([^{}|]+)\|([^{}|]+)\}")
+SCRIPT_STYLE_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.DOTALL | re.IGNORECASE)
+HIRA_RE = re.compile(r"^[\u3041-\u3096ー]+$")
+
+
+def strip_ruby_html(text: str) -> str:
+    """Remove <ruby>/<rt>/<rp> markup so plain-text content can be verified verbatim."""
+    return RUBY_TAG_RE.sub("", text)
 
 
 def main():
@@ -32,6 +44,15 @@ def main():
 
     check(DATA_FILE.exists(), f"Missing {DATA_FILE}")
     cram = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+
+    # 1b. Furigana overlay integrity checks
+    check(FURIGANA_FILE.exists(), f"Missing {FURIGANA_FILE}")
+    furigana = json.loads(FURIGANA_FILE.read_text(encoding="utf-8")) if FURIGANA_FILE.exists() else {}
+    check(isinstance(furigana, dict) and len(furigana) >= 400, f"Unexpected cram_furigana.json size: {len(furigana)}")
+    for src, ann in furigana.items():
+        check(RUBY_SRC_RE.sub(r"\1", ann) == src, f"Furigana round-trip mismatch for: {src[:40]}")
+        for base, rd in RUBY_SRC_RE.findall(ann):
+            check(bool(HIRA_RE.match(rd)), f"Non-hiragana furigana reading {{{base}|{rd}}}")
 
     # 1. Schema & content checks
     for k in ("meta", "tactics", "grammar", "vocab", "reading"):
@@ -82,8 +103,18 @@ def main():
             continue
         raw = html_path.read_text(encoding="utf-8")
         unesc = html_lib.unescape(raw)
+        plain = strip_ruby_html(unesc)
+        visible_html = SCRIPT_STYLE_RE.sub("", raw)
         check('id="lock-screen"' in raw and "n3lock:v1" in raw, f"{label} missing site password lock")
         check('id="theme-toggle"' in raw and "n3theme:v1" in raw, f"{label} missing dark-mode toggle")
+        check('id="furigana-toggle"' in raw and "n3cram-furigana:v1" in raw, f"{label} missing furigana toggle/storage key")
+        check("<ruby>" in raw and "<rt>" in raw, f"{label} missing <ruby>/<rt> annotations")
+        check(not RUBY_SRC_RE.search(visible_html), f"{label} leaked raw {{base|reading}} markup")
+        check("&lt;ruby&gt;" not in visible_html and "&lt;rt&gt;" not in visible_html, f"{label} leaked escaped ruby tags")
+        # Ensure vocab headwords (.vc-word) are not double-annotated with <ruby>
+        vc_words = re.findall(r'<span class="vc-word">(.*?)</span>', raw, re.DOTALL)
+        check(len(vc_words) == len(vocab), f"{label} vc-word span count mismatch")
+        check(all("<ruby>" not in w for w in vc_words), f"{label} double-annotated .vc-word with <ruby>")
         check("/n3-kanji-flash/static/cram.css" in raw, f"{label} missing cram.css")
         check("/n3-kanji-flash/static/cram.js" in raw, f"{label} missing cram.js")
         for sec in ("tactics", "grammar", "vocab", "reading"):
@@ -94,17 +125,18 @@ def main():
         check(raw.count('class="cram-question"') == len(all_qs), f"{label} question count mismatch")
         check(raw.count('class="cram-opt"') == len(all_qs) * 4, f"{label} option button count mismatch")
         for g in grammar:
-            check(g["pattern"] in unesc, f"{label} missing grammar pattern {g['id']}")
+            check(g["pattern"] in plain, f"{label} missing grammar pattern {g['id']}")
         for v in vocab:
             check(v["word"] in unesc, f"{label} missing vocab word {v['id']}")
         for p in reading:
-            check(p["title"] in unesc, f"{label} missing passage {p['id']}")
+            check(p["title"] in plain, f"{label} missing passage {p['id']}")
             for q in p["questions"]:
-                check(q["stem"] in unesc, f"{label} missing stem {q['id']}")
-                check(q["explanation"] in unesc, f"{label} missing explanation {q['id']}")
+                check(q["stem"] in plain, f"{label} missing stem {q['id']}")
+                check(q["explanation"] in plain, f"{label} missing explanation {q['id']}")
 
     # 3. Check navbar + home links in built pages
     check((DIST / "data" / "cram_content.json").exists(), "Missing dist/data/cram_content.json")
+    check((DIST / "data" / "cram_furigana.json").exists(), "Missing dist/data/cram_furigana.json")
     for lang in ("en", "ja"):
         for root_dir in (DIST, BASE_DIR):
             idx = root_dir / lang / "index.html"

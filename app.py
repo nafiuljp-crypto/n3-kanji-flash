@@ -18,8 +18,9 @@ from pathlib import Path
 
 from flask import Flask, abort, g, jsonify, redirect, render_template, request, session
 
-from build import (bn_pool_for, lesson_items, load_meaning_bn, test_items,
-                   ui_strings, week_summary)
+from build import (bn_pool_for, lesson_items, load_cram_furigana,
+                   load_meaning_bn, render_ruby, test_items, ui_strings,
+                   week_summary)
 from i18n import format_string, get_translations
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -33,6 +34,10 @@ TYPES = ("radicals", "kanji", "vocab")
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", secrets.token_hex(32))
+
+CRAM_FURIGANA = load_cram_furigana()
+app.jinja_env.filters["ruby"] = lambda s: render_ruby(s, CRAM_FURIGANA, allow_u=False)
+app.jinja_env.filters["ruby_u"] = lambda s: render_ruby(s, CRAM_FURIGANA, allow_u=True)
 
 
 def load_curriculum():

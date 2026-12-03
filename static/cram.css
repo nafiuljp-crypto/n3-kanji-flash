@@ -69,11 +69,103 @@
     color: #ffffff;
 }
 .cram-tab:focus-visible,
+.cram-furigana-toggle:focus-visible,
 .cram-pill:focus-visible,
 .vc-know-btn:focus-visible,
 .cram-opt:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+}
+
+.cram-subnav-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.cram-furigana-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.cram-furigana-toggle:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.cram-furigana-toggle .ft-state {
+    display: inline-block;
+    min-width: 26px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.03em;
+}
+.cram-furigana-toggle.is-active {
+    border-color: var(--color-primary);
+    background: var(--color-accent);
+    color: var(--color-text);
+}
+.cram-furigana-toggle.is-active .ft-state {
+    background: var(--color-primary-filled, var(--color-primary));
+    color: #ffffff;
+}
+
+/* ---------- Furigana (ruby annotations) ---------- */
+
+ruby {
+    ruby-align: center;
+    ruby-position: over;
+}
+ruby rt {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+    font-size: 0.56em;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-muted);
+    user-select: none;
+    -webkit-user-select: none;
+}
+.rc-badge rt {
+    color: rgba(255, 255, 255, 0.92);
+}
+.cram-opt.is-answer rt,
+.cram-opt.is-wrong rt,
+.gc-form rt {
+    color: currentColor;
+    opacity: 0.86;
+}
+
+/* Hiding rt with visibility preserves exact ruby box metrics so toggling
+   furigana OFF causes zero vertical jump or horizontal line reflow. */
+html[data-furigana="off"] ruby rt {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* In vocab self-check "Hide reading" mode, also suppress furigana inside
+   cue/meaning so the target word's reading is not spoiled. */
+.vocab-grid.hide-reading .vocab-card:not(.is-peeked) .vc-cue rt,
+.vocab-grid.hide-reading .vocab-card:not(.is-peeked) .vc-meaning rt {
+    visibility: hidden;
+    opacity: 0;
 }
 
 .cram-live-pill {
@@ -219,6 +311,7 @@
     border: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
+    line-height: 1.9;
 }
 .cram-table th,
 .cram-notice-table th {
@@ -246,8 +339,8 @@
     font-size: 0.85rem;
     color: var(--color-primary);
 }
-.attack-task { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
-.attack-tip { font-size: 0.86rem; color: var(--color-muted); line-height: 1.45; }
+.attack-task { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; line-height: 1.8; }
+.attack-tip { font-size: 0.86rem; color: var(--color-muted); line-height: 1.85; }
 
 .guess-list {
     padding-left: 20px;
@@ -255,6 +348,7 @@
     flex-direction: column;
     gap: 8px;
     font-size: 0.9rem;
+    line-height: 1.9;
 }
 
 .day-plan-grid {
@@ -271,7 +365,7 @@
 }
 .dp-day { font-size: 0.8rem; font-weight: 800; color: var(--color-radical); }
 .dp-focus { font-weight: 700; font-size: 0.92rem; margin: 3px 0 5px; }
-.dp-tasks { font-size: 0.84rem; color: var(--color-muted); line-height: 1.45; }
+.dp-tasks { font-size: 0.84rem; color: var(--color-muted); line-height: 1.8; }
 
 /* ---------- Section 2: Grammar Cram ---------- */
 
@@ -321,27 +415,28 @@
 .gc-pattern {
     font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
     font-size: 1.15rem;
-    line-height: 1.35;
+    line-height: 1.85;
 }
 .gc-form {
     font-size: 0.82rem;
     color: var(--color-primary-dark);
     font-weight: 600;
+    line-height: 1.85;
 }
-.gc-meaning { font-size: 0.94rem; font-weight: 700; margin-top: 2px; }
+.gc-meaning { font-size: 0.94rem; font-weight: 700; margin-top: 2px; line-height: 1.75; }
 .gc-example {
     margin-top: 6px;
     padding: 8px 10px;
     border-radius: var(--radius);
     background: var(--color-bg);
 }
-.gc-ex-jp { font-size: 0.92rem; line-height: 1.55; }
+.gc-ex-jp { font-size: 0.94rem; line-height: 2.05; }
 .gc-ex-en { font-size: 0.82rem; color: var(--color-muted); margin-top: 2px; }
 .gc-trap {
     font-size: 0.82rem;
     color: var(--color-muted);
     margin-top: 6px;
-    line-height: 1.45;
+    line-height: 1.85;
 }
 .gc-trap strong { color: var(--color-primary); }
 
@@ -451,9 +546,9 @@
     cursor: pointer;
 }
 .vc-cue {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--color-muted);
-    line-height: 1.4;
+    line-height: 1.9;
 }
 .vc-tag {
     margin-top: auto;
@@ -502,10 +597,11 @@
     gap: 8px;
 }
 .rc-badge {
-    padding: 3px 10px;
+    padding: 4px 10px;
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 800;
+    line-height: 1.65;
     color: #ffffff;
     background: var(--color-primary-filled, var(--color-primary));
 }
@@ -515,7 +611,7 @@
 .rc-badge-info { background: #b45309; }
 .rc-badge-cloze { background: #334155; }
 
-.rc-subtype { font-size: 0.82rem; color: var(--color-muted); font-weight: 600; }
+.rc-subtype { font-size: 0.82rem; color: var(--color-muted); font-weight: 600; line-height: 1.8; }
 .rc-score {
     font-size: 0.84rem;
     font-weight: 700;
@@ -525,7 +621,7 @@
     background: var(--color-bg);
     border: 1px solid var(--color-border);
 }
-.rc-title { font-size: 1.15rem; margin-bottom: 12px; }
+.rc-title { font-size: 1.15rem; margin-bottom: 12px; line-height: 1.85; }
 
 .cram-passage-box {
     background: var(--color-bg);
@@ -535,11 +631,11 @@
     margin-bottom: 18px;
     font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
     font-size: 1rem;
-    line-height: 1.9;
+    line-height: 2.2;
 }
 .cram-passage-box.is-notice {
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
-    line-height: 1.75;
+    line-height: 2.05;
     border-width: 2px;
 }
 .cp-intro {
@@ -549,6 +645,7 @@
     margin-bottom: 10px;
     padding-bottom: 8px;
     border-bottom: 1px dashed var(--color-border);
+    line-height: 1.95;
 }
 .cp-body p { margin-bottom: 10px; }
 .cp-body p:last-child { margin-bottom: 0; }
@@ -566,7 +663,7 @@
     border-top: 1px solid var(--color-border);
     font-size: 0.86rem;
     color: var(--color-muted);
-    line-height: 1.6;
+    line-height: 1.95;
 }
 .cp-footnotes p { margin-bottom: 4px; }
 
@@ -610,7 +707,7 @@
     font-weight: 700;
     font-size: 0.98rem;
     margin-bottom: 10px;
-    line-height: 1.6;
+    line-height: 2.0;
 }
 
 .cram-opts {
@@ -631,7 +728,7 @@
     border-radius: var(--radius);
     font-family: inherit;
     font-size: 0.94rem;
-    line-height: 1.45;
+    line-height: 1.95;
     text-align: left;
     cursor: pointer;
     transition: border-color 0.15s, background 0.15s, color 0.15s, opacity 0.15s;
@@ -685,7 +782,7 @@
 .ce-verdict { font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; }
 .cram-explain.is-ok .ce-verdict { color: var(--color-success); }
 .cram-explain.is-bad .ce-verdict { color: var(--color-error); }
-.ce-text { font-size: 0.88rem; line-height: 1.55; color: var(--color-text); }
+.ce-text { font-size: 0.88rem; line-height: 1.9; color: var(--color-text); }
 
 @media (max-width: 620px) {
     .cram-head h1 { font-size: 1.4rem; }

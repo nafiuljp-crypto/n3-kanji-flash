@@ -17,10 +17,12 @@ Usage:
 
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup, escape
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATE_DIR = BASE_DIR / "templates"
@@ -43,6 +45,11 @@ LEARN_DATA_FILE = DATA_DIR / "vocab_learn_2025_12.json"
 KANJI_LOGIC_FILE = DATA_DIR / "kanji_logic.json"
 # 5-day N3 cram content (tactics, top 50 grammar, 120 untaught vocab, 10 reading passages).
 CRAM_DATA_FILE = DATA_DIR / "cram_content.json"
+# Hand-verified contextual furigana overlay for cram.html ({base|reading} syntax).
+CRAM_FURIGANA_FILE = DATA_DIR / "cram_furigana.json"
+
+_RUBY_TOKEN_RE = re.compile(r"\{([^{}|]+)\|([^{}|]+)\}")
+_U_TAG_RE = re.compile(r"(</?u>)")
 
 # GitHub Pages serves this project under /<repo>/. Absolute URLs keep nested
 # pages working, because GH Pages does not collapse "../" segments.
@@ -103,6 +110,52 @@ def bn_field(overlay, subject_id, key):
     entry = overlay.get(str(subject_id)) or {}
     value = entry.get(key)
     return value if isinstance(value, str) and value.strip() else None
+
+
+def load_cram_furigana():
+    """Load plain-text -> {base|reading} furigana overlay for cram.html."""
+    if not CRAM_FURIGANA_FILE.exists():
+        return {}
+    try:
+        data = json.loads(CRAM_FURIGANA_FILE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"{CRAM_FURIGANA_FILE} is not valid JSON: {e}")
+    if not isinstance(data, dict):
+        raise SystemExit(f"{CRAM_FURIGANA_FILE} must contain a JSON object.")
+    return {str(k): str(v) for k, v in data.items()}
+
+
+def _render_ruby_segment(seg: str) -> str:
+    """Convert {base|reading} tokens in a plain segment into escaped HTML <ruby>."""
+    parts = []
+    pos = 0
+    for m in _RUBY_TOKEN_RE.finditer(seg):
+        if m.start() > pos:
+            parts.append(str(escape(seg[pos:m.start()])))
+        base = escape(m.group(1))
+        reading = escape(m.group(2))
+        parts.append(f"<ruby>{base}<rt>{reading}</rt></ruby>")
+        pos = m.end()
+    if pos < len(seg):
+        parts.append(str(escape(seg[pos:])))
+    return "".join(parts)
+
+
+def render_ruby(text, furigana_map=None, allow_u=False):
+    """Render plain text with contextual <ruby><rt> annotations from furigana_map."""
+    if not text:
+        return ""
+    src = str(text)
+    annotated = furigana_map.get(src, src) if furigana_map else src
+    if allow_u:
+        pieces = _U_TAG_RE.split(annotated)
+        html = "".join(
+            p if p in ("<u>", "</u>") else _render_ruby_segment(p)
+            for p in pieces
+        )
+    else:
+        html = _render_ruby_segment(annotated)
+    return Markup(html)
 
 
 def lesson_items(week, type_, mnemonics_bn=None, meanings_bn=None):
@@ -356,6 +409,7 @@ def main():
     if not CRAM_DATA_FILE.exists():
         raise SystemExit(f"{CRAM_DATA_FILE} missing — the 5-day cram page needs it.")
     cram_data = json.loads(CRAM_DATA_FILE.read_text(encoding="utf-8"))
+    cram_furigana = load_cram_furigana()
     for key in ("meta", "tactics", "grammar", "vocab", "reading"):
         if key not in cram_data or not cram_data[key]:
             raise SystemExit(f"{CRAM_DATA_FILE} is missing required section: {key}")
@@ -482,13 +536,18 @@ def main():
     # 5-Day Cram page: pre-rendered directly from data/cram_content.json so the
     # built HTML contains all tactics, grammar, vocab, passages and questions,
     # while sitting behind the same site-wide password lock and dark-mode toggle.
-    write(DIST / "cram.html", practice_env.get_template("cram.html").render(
+    cram_env = make_env("en")
+    cram_env.filters["ruby"] = lambda s: render_ruby(s, cram_furigana, allow_u=False)
+    cram_env.filters["ruby_u"] = lambda s: render_ruby(s, cram_furigana, allow_u=True)
+    write(DIST / "cram.html", cram_env.get_template("cram.html").render(
         cram=cram_data, cram_counts=cram_counts))
     (DIST / "data").mkdir(parents=True, exist_ok=True)
     shutil.copy2(PRACTICE_DATA_FILE, DIST / "data" / PRACTICE_DATA_FILE.name)
     shutil.copy2(LEARN_DATA_FILE, DIST / "data" / LEARN_DATA_FILE.name)
     shutil.copy2(KANJI_LOGIC_FILE, DIST / "data" / KANJI_LOGIC_FILE.name)
     shutil.copy2(CRAM_DATA_FILE, DIST / "data" / CRAM_DATA_FILE.name)
+    if CRAM_FURIGANA_FILE.exists():
+        shutil.copy2(CRAM_FURIGANA_FILE, DIST / "data" / CRAM_FURIGANA_FILE.name)
 
     for f in STATIC_SRC.iterdir():
         if f.is_file():

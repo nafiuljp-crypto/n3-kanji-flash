@@ -6,6 +6,24 @@
     'use strict';
 
     var STORAGE_KEY = 'n3cram:v1';
+    var FURIGANA_KEY = 'n3cram-furigana:v1';
+
+    function loadFuriganaPref() {
+        try {
+            var v = localStorage.getItem(FURIGANA_KEY);
+            return !(v === 'off' || v === 'false' || v === '0');
+        } catch (e) {
+            return true;
+        }
+    }
+
+    function saveFuriganaPref(enabled) {
+        try {
+            localStorage.setItem(FURIGANA_KEY, enabled ? 'on' : 'off');
+        } catch (e) {
+            /* private browsing / storage unavailable */
+        }
+    }
 
     function loadState() {
         try {
@@ -35,6 +53,28 @@
 
         var state = loadState();
         var subnav = document.getElementById('cram-subnav');
+
+        /* ---------- 0. Furigana ON/OFF toggle ---------- */
+        var furiganaBtn = document.getElementById('furigana-toggle');
+        var furiganaOn = loadFuriganaPref();
+
+        function applyFurigana(enabled) {
+            document.documentElement.setAttribute('data-furigana', enabled ? 'on' : 'off');
+            if (!furiganaBtn) return;
+            furiganaBtn.classList.toggle('is-active', enabled);
+            furiganaBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+            var stateEl = furiganaBtn.querySelector('[data-furigana-state]');
+            if (stateEl) stateEl.textContent = enabled ? 'ON' : 'OFF';
+        }
+
+        applyFurigana(furiganaOn);
+        if (furiganaBtn) {
+            furiganaBtn.addEventListener('click', function () {
+                furiganaOn = !furiganaOn;
+                saveFuriganaPref(furiganaOn);
+                applyFurigana(furiganaOn);
+            });
+        }
 
         /* ---------- 1. Section tabs ---------- */
         if (subnav) {
